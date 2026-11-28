@@ -899,33 +899,45 @@ const MOBILE_TIP = 0.6;
 
 function RoadMobile() {
   const listRef = useRef(null);
+  const lineRef = useRef(null);
   const [reduced] = useState(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-  const [fill, setFill] = useState(reduced ? Infinity : 0);
-  const [nodes, setNodes] = useState([]);
+  // Number of lit nodes; React re-renders only when it changes, the line itself is updated directly.
+  const [lit, setLit] = useState(reduced ? Infinity : 0);
   useEffect(() => {
     const list = listRef.current;
-    if (!list || reduced) return undefined;
+    const line = lineRef.current;
+    if (!list || !line || reduced) return undefined;
     const scrollEl = list.closest(".overflow-auto") ?? window;
     let frame = 0;
+    let height = 1;
+    let nodes = [];
+    // Node centres (the icon is 44 px at the top of each item), measured only when the layout changes.
+    const measure = () => {
+      height = list.offsetHeight || 1;
+      nodes = [...list.children].filter((el) => el.tagName === "LI").map((li) => li.offsetTop + 22);
+    };
     const update = () => {
       frame = 0;
-      const rect = list.getBoundingClientRect();
       const viewTop = scrollEl === window ? 0 : scrollEl.getBoundingClientRect().top;
       const vh = scrollEl === window ? window.innerHeight : scrollEl.clientHeight;
-      const tip = viewTop + vh * MOBILE_TIP;
-      setFill(Math.max(0, Math.min(rect.height, tip - rect.top)));
-      // Środki węzłów (ikona ma 44 px i stoi na górze pozycji listy) względem góry listy.
-      setNodes([...list.children].filter((el) => el.tagName === "LI").map((li) => li.offsetTop + 22));
+      const fill = Math.max(0, Math.min(height, viewTop + vh * MOBILE_TIP - list.getBoundingClientRect().top));
+      line.style.transform = `scaleY(${fill / height})`;
+      setLit(nodes.filter((y) => fill >= y).length);
     };
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(update);
     };
+    const observer = new ResizeObserver(() => {
+      measure();
+      onScroll();
+    });
+    observer.observe(list);
+    measure();
     update();
     scrollEl.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
     return () => {
+      observer.disconnect();
       scrollEl.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
       if (frame) cancelAnimationFrame(frame);
     };
   }, [reduced]);
@@ -938,12 +950,13 @@ function RoadMobile() {
         {/* Tor osi i jej wypełnienie (rośnie z przewijaniem) */}
         <span className="absolute top-0 bottom-0 left-0 w-[2px] -translate-x-1/2" style={{ backgroundColor: "rgba(2,48,85,0.15)" }} aria-hidden="true" />
         <span
-          className="absolute top-0 left-0 w-[2px] -translate-x-1/2 transition-[height] duration-200 ease-out"
-          style={{ height: Number.isFinite(fill) ? fill : "100%", backgroundColor: ACCENT }}
+          ref={lineRef}
+          className="absolute top-0 bottom-0 left-0 w-[2px] origin-top -translate-x-1/2 will-change-transform"
+          style={{ backgroundColor: ACCENT, transform: reduced ? "none" : "scaleY(0)" }}
           aria-hidden="true"
         />
         {PILLARS.items.map((s, i) => {
-          const on = !Number.isFinite(fill) || (nodes[i] !== undefined && fill >= nodes[i]);
+          const on = i < lit;
           return (
             <li key={s.title} className="relative">
               <span
