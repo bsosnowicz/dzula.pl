@@ -1,53 +1,91 @@
-# dzula.pl - paczka do wdrożenia
+# dzula.pl
 
-Stan na 2026-11-28 (commit 017f208). Zatwierdzona przez klienta wersja: „Finalna Wersja”,
-podgląd: https://prototypes.everyway.studio/dzula/665157/e/
+Strona Sebastiana Dzuły, dietetyka klinicznego: współpraca dietetyczna 1:1 online. Główny cel strony
+to zgłoszenie przez formularz na `/kontakt` (zapis na listę oczekujących).
 
-## Co jest w środku
+Stack: React 19, Vite 8, Tailwind 4, Lenis (płynne przewijanie). Statyczny build bez backendu.
 
-- `dist/` - gotowy build produkcyjny (statyczny, można wrzucić na dowolny hosting).
-  Routing jest po stronie przeglądarki (/oferta, /o-mnie, /faq, /kontakt, /regulamin, /polityka-prywatnosci). Build tworzy kopie `index.html`
-  dla każdej podstrony, a `.htaccess` kieruje pozostałe ścieżki na `index.html`.
-- `src/`, `public/`, `index.html`, `package.json` - kod źródłowy (React 19, Vite 8, Tailwind 4).
-- `node_modules` nie ma - przed startem `npm install`.
+Kontekst biznesowy, decyzje klienta i otwarte sprawy: [`HANDOFF.md`](HANDOFF.md).
 
 ## Uruchomienie
 
+Wymagany Node 22.
+
+```bash
+npm ci
+npm run dev       # http://localhost:5174
+npm run lint      # oxlint
+npm run build     # -> dist/
+npm run preview   # podgląd buildu
 ```
-npm install
-npm run dev      # http://localhost:5174
-npm run build    # -> dist/
-```
 
-## Gdzie jest strona
+## Podstrony
 
-W paczce jest tylko wersja docelowa (wcześniejsze warianty z eksploracji usunięte).
+| Adres | Co to |
+|---|---|
+| `/` | strona główna |
+| `/oferta` | warianty współpracy, przebieg, ceny |
+| `/o-mnie` | kwalifikacje, media, przemiany pacjentów |
+| `/faq` | pytania i odpowiedzi |
+| `/kontakt` | formularz zgłoszeniowy |
+| `/regulamin` | regulamin strony i współpracy |
+| `/polityka-prywatnosci` | polityka prywatności |
 
-- `src/App.jsx` - powłoka: płynne przewijanie (Lenis), pojawianie się sekcji przy przewijaniu, cień headera.
-  Strona przewija się w kontenerze, nie w `window`.
-- `src/versions/Main133.jsx` - strona główna, nawigacja, routing podstron.
-- `src/versions/dzula4/` - podstrony (Oferta, O mnie, FAQ, Kontakt, strony prawne) i ich sekcje.
-- `src/data/content-brief.js` - treści, `src/data/legal.js` - Regulamin i Polityka prywatności.
-- `src/components/PlateLoader.jsx` - ekran ładowania.
-- Kontekst projektu, decyzje klienta i otwarte sprawy: `HANDOFF.md`.
+Routing działa w przeglądarce (History API). Stare adresy (`/wspolpraca`, `/media` i adresy z WordPressa:
+`/omnie`, `/kontakt-2`, `/privacypolicy`) przekierowują na nowe.
+
+## Gdzie co zmieniać
+
+| Co | Plik |
+|---|---|
+| Treści strony | `src/data/content-brief.js` |
+| Treści w stopce i sekcji „O mnie” na stronie głównej | `src/versions/dzula4/fb2/data/content-brief.js` (kopia pliku wyżej, zmieniaj oba) |
+| Regulamin i polityka prywatności | `src/data/legal.js` |
+| Strona główna, nawigacja, routing (`PAGES`) | `src/versions/Main133.jsx` |
+| Podstrony i ich sekcje | `src/versions/dzula4/` |
+| Powłoka: przewijanie (Lenis), pojawianie się sekcji | `src/App.jsx` |
+| Ekran ładowania | `src/versions/dzula4/WordsLoader.jsx` |
+| Kolory i fonty | `src/index.css` (`@theme`), `src/versions/dzula4/heroes/tokens.js` |
+| Zdjęcia, logo, ikony | `public/` |
+
+Strona przewija się w kontenerze `.overflow-auto`, nie w `window`. Kod reagujący na przewijanie musi
+nasłuchiwać na tym kontenerze.
+
+## SEO
+
+- Metatagi strony głównej, Open Graph i JSON-LD: `index.html`.
+- Tytuły, opisy i canonical podstron: `PAGE_META` w `vite.config.js`. Przy buildzie każda podstrona dostaje
+  kopię `index.html` z własnymi metatagami (`oferta.html` i `oferta/index.html`).
+- `public/robots.txt`, `public/sitemap.xml`.
+
+**Nowa podstrona** wymaga wpisu w trzech miejscach: `PAGES` w `src/versions/Main133.jsx`, `PAGE_META`
+w `vite.config.js` i `public/sitemap.xml`.
 
 ## Wdrożenie
 
 1. `npm ci && npm run build`
-2. Wgraj **zawartość** `dist/` (razem z ukrytym plikiem `.htaccess`) do katalogu głównego domeny (np. `public_html/`).
-3. Apache: `.htaccess` z `public/` wystarczy (wymaga `mod_rewrite`).
-   Nginx: zamiast `.htaccess` w bloku `server`:
+2. Wgraj **zawartość** `dist/` razem z ukrytym plikiem `.htaccess` do katalogu głównego domeny
+   (np. `public_html/`).
+3. Konfiguracja serwera:
+   - **Apache:** wystarczy `.htaccess` z buildu (wymaga `mod_rewrite`). Zawiera przekierowania 301 i fallback
+     na `index.html`.
+   - **Nginx:** w bloku `server`:
 
-   ```
-   rewrite ^/omnie/?$ /o-mnie permanent;
-   rewrite ^/kontakt-2/?$ /kontakt permanent;
-   rewrite ^/privacypolicy/?$ /polityka-prywatnosci permanent;
-   location / {
-       try_files $uri $uri.html /index.html;
-   }
-   ```
+     ```nginx
+     rewrite ^/omnie/?$ /o-mnie permanent;
+     rewrite ^/kontakt-2/?$ /kontakt permanent;
+     rewrite ^/privacypolicy/?$ /polityka-prywatnosci permanent;
+     rewrite ^/wspolpraca/?$ /oferta permanent;
+     rewrite ^/media/?$ /o-mnie permanent;
+     location / {
+         try_files $uri $uri.html /index.html;
+     }
+     ```
 
-## Do zrobienia przed publikacją
+4. Po wdrożeniu: zgłosić `https://dzula.pl/sitemap.xml` w Google Search Console i sprawdzić podgląd linku
+   w Facebook Sharing Debugger.
 
-Patrz `HANDOFF.md`, sekcja 3.
-# dzula.pl
+## Przed publikacją
+
+Formularz jeszcze nic nie wysyła, a część treści to przykłady do podmiany. Pełna lista jest w
+[`HANDOFF.md`](HANDOFF.md), sekcja 3.
