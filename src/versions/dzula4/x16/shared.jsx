@@ -296,8 +296,8 @@ export function ContactForm({ look = "boxed", prefix = "kf", groupClass = "font-
         {F.requiredNote}
       </p>
       {/* Komentarz (2026-11-03, audyt P1): zgoda z linkami do regulaminu i polityki prywatności (dane o zdrowiu = dane
-          szczególnej kategorii w RODO). Linki TYMCZASOWE („#”) — dokumenty doślę klient; dopisek o wersji demonstracyjnej
-          usunąć po podpięciu wysyłki. */}
+          szczególnej kategorii w RODO). Linki otwierają się w nowej karcie, żeby nie zgubić wpisanych danych; dopisek
+          o wersji demonstracyjnej usunąć po podpięciu wysyłki. */}
       <div className="mt-8">
         <label htmlFor={`${prefix}-consent`} className="flex cursor-pointer items-start gap-3 text-[16px] leading-snug text-pretty" style={{ color: INK }}>
           <input
@@ -311,11 +311,11 @@ export function ContactForm({ look = "boxed", prefix = "kf", groupClass = "font-
           />
           <span>
             Akceptuję{" "}
-            <a href="#" onClick={(e) => e.preventDefault()} className="underline decoration-[#023055]/35 underline-offset-[4px] hover:decoration-[#e5683b]">
+            <a href={`${import.meta.env.BASE_URL}regulamin#regulamin-wspolpracy`} target="_blank" rel="noreferrer" className="underline decoration-[#023055]/35 underline-offset-[4px] hover:decoration-[#e5683b]">
               Regulamin współpracy
             </a>{" "}
             i{" "}
-            <a href="#" onClick={(e) => e.preventDefault()} className="underline decoration-[#023055]/35 underline-offset-[4px] hover:decoration-[#e5683b]">
+            <a href={`${import.meta.env.BASE_URL}polityka-prywatnosci`} target="_blank" rel="noreferrer" className="underline decoration-[#023055]/35 underline-offset-[4px] hover:decoration-[#e5683b]">
               Politykę prywatności
             </a>{" "}
             {nbsp("oraz wyrażam zgodę na przetwarzanie podanych informacji o zdrowiu w celu oceny zgłoszenia.")}

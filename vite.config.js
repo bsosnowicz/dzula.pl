@@ -6,7 +6,7 @@ import path from 'node:path'
 
 // Podstrony to prawdziwe ścieżki (History API). Hosting prototypów serwuje tylko istniejące pliki, więc po buildzie
 // każda podstrona dostaje kopię index.html (faq.html i faq/index.html) — odświeżenie i bezpośredni link działają.
-const SUBPAGES = ["oferta", "o-mnie", "faq", "kontakt", "wspolpraca", "media"]
+const SUBPAGES = ["oferta", "o-mnie", "faq", "kontakt", "regulamin", "polityka-prywatnosci", "wspolpraca", "media"]
 const subpageCopies = () => ({
   name: "subpage-copies",
   apply: "build",

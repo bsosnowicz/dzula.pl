@@ -16,7 +16,10 @@ const NAV = [
   { label: "FAQ", href: "/faq" },
   { label: "Kontakt", href: "/kontakt" },
 ];
-const LEGAL = content.footer.links.filter((l) => l !== "Instagram" && l !== "Kontakt");
+const LEGAL = [
+  { label: "Regulamin", href: "/regulamin" },
+  { label: "Polityka prywatności", href: "/polityka-prywatnosci" },
+];
 
 const LINK = "transition-colors hover:text-[#F4A07F] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white";
 
@@ -143,13 +146,8 @@ export function FooterBody({ link: RouterLink, top = false }) {
             </a>
             <p className={`${HEAD} mt-10`}>Dokumenty</p>
             <ul className="mt-5 grid gap-3">
-              {LEGAL.map((label) => (
-                <li key={label}>
-                  {/* TYMCZASOWE — regulamin i politykę prywatności klient doślę. */}
-                  <a href="#" className={ITEM}>
-                    {label}
-                  </a>
-                </li>
+              {LEGAL.map((item) => (
+                <li key={item.href}>{go(item, ITEM)}</li>
               ))}
             </ul>
           </div>

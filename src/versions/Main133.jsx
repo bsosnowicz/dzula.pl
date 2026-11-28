@@ -44,6 +44,8 @@ import * as Family from "./dzula4/szyna";
 import { FaqPage as FaqKarta } from "./dzula4/FaqKarta";
 // Komentarz (2026-11-02): O mnie ze szkicu scratch/o-mnie/r05 (dzula4/OMnie.jsx); poprzednia wersja w dzula4/OMnieNakladka.jsx.
 import { OMniePage as OMnie } from "./dzula4/OMnie";
+import { LegalPage } from "./dzula4/LegalPage";
+import { POLITYKA, REGULAMIN } from "../data/legal";
 
 // 1 Wersja — kopia Main (Main21): hero i przejście z hero jak w Main (przypięte hero, koło rozlewa się na cały ekran),
 // ale bez arkusza i bez sekcji strony głównej — po rozlaniu pusta sekcja (id="sekcja-1") z dużą ilością miejsca na
@@ -519,6 +521,8 @@ const AboutTop = () => <FamilyPage Page={OMnie} />;
 // MAIN DZULA: FAQ z „Podstrony” (Main125) — pytania w grupach + przyklejona karta „Nie wiesz, czy to dla Ciebie?”.
 const FaqTop = () => <FamilyPage Page={FaqKarta} />;
 const ContactTop = () => <FamilyPage Page={Family.KontaktPage} />;
+const TermsTop = () => <LegalPage title="Regulamin" docs={REGULAMIN} />;
+const PrivacyTop = () => <LegalPage title="Polityka prywatności" docs={POLITYKA} />;
 
 // Podstrona: kurtyna, hero (Top), sekcje pod nim (After) i stopka jak na stronie głównej (2026-10-21).
 // placeholder — pusta biała sekcja na treść, która dopiero powstanie (Kontakt).
@@ -547,9 +551,11 @@ const PAGES = {
   "/o-mnie": pageOf("O mnie", AboutTop),
   "/faq": pageOf("FAQ", FaqTop),
   "/kontakt": pageOf("Kontakt", ContactTop),
+  "/regulamin": pageOf("Regulamin", TermsTop),
+  "/polityka-prywatnosci": pageOf("Polityka prywatności", PrivacyTop),
 };
 // Dawne adresy podstron (linki sprzed 2026-10-21) prowadzą na nowe.
-const PAGE_ALIASES = { "/wspolpraca": "/oferta", "/media": "/o-mnie" };
+const PAGE_ALIASES = { "/wspolpraca": "/oferta", "/media": "/o-mnie", "/omnie": "/o-mnie", "/kontakt-2": "/kontakt", "/privacypolicy": "/polityka-prywatnosci" };
 const SITE_NAME = "Sebastian Dzuła, dietetyk kliniczny";
 
 const normalizePath = (pathname) => {
