@@ -63,7 +63,8 @@ export function CreditBar() {
   return (
     // Komentarz (2026-11-03): czarne tło — najciemniejsze na stronie; wcześniejszy INK #0d2236 był jaśniejszy od samej stopki
     // (#061b2e), więc pasek wyglądał jak obcy element.
-    <div className="px-6 py-5 md:px-10 lg:px-[var(--gx,2.5rem)]" style={{ backgroundColor: "#000000" }}>
+    // The shadow covers the sub-pixel gap left below the page at max scroll (fractional content height).
+    <div className="px-6 py-5 md:px-10 lg:px-[var(--gx,2.5rem)]" style={{ backgroundColor: "#000000", boxShadow: "0 2px 0 #000000" }}>
       <div className="mx-auto flex max-w-[1400px] flex-col items-center gap-3 text-center text-[12px] font-medium tracking-[0.02em] text-white/55 sm:flex-row sm:justify-between lg:max-w-[var(--gx-maxw,1400px)]">
         <p>
           © {new Date().getFullYear()} {content.footer.name}. Wszelkie prawa zastrzeżone.

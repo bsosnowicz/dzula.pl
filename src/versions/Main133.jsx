@@ -557,6 +557,7 @@ const PAGES = {
 // Dawne adresy podstron (linki sprzed 2026-10-21) prowadzą na nowe.
 const PAGE_ALIASES = { "/wspolpraca": "/oferta", "/media": "/o-mnie", "/omnie": "/o-mnie", "/kontakt-2": "/kontakt", "/privacypolicy": "/polityka-prywatnosci" };
 const SITE_NAME = "Sebastian Dzuła, dietetyk kliniczny";
+const HOME_TITLE = "Sebastian Dzuła | dietetyk kliniczny online";
 
 const normalizePath = (pathname) => {
   const raw = fromUrl(pathname).replace(/\/+$/, "") || "/";
@@ -995,13 +996,25 @@ function PillarsRoad({ onActive }) {
 }
 
 // Jeden przyklejony tekst drogi nad drogą i taśmą „Jak pracujemy?” razem (bez podmiany kopii — bez przeskoków przy
-// szybkim przewijaniu). Siatka i odstępy jak w drodze, więc tekst stoi dokładnie tam, gdzie jego miejsce w drodze;
-// dolny odstęp sprawia, że odjeżdża razem z odpinaną taśmą (gdy jej dół mija dół ekranu).
+// szybkim przewijaniu). Siatka i odstępy jak w drodze, więc tekst stoi dokładnie tam, gdzie jego miejsce w drodze.
+// The overlay ends where the cards start, so the sticky text is released before the cards reach it.
 function RoadTrackOverlay({ active }) {
   const desktop = useDesktop();
+  const ref = useRef(null);
+  const [cardsGap, setCardsGap] = useState(0);
+  useLayoutEffect(() => {
+    const el = ref.current;
+    const cards = el?.parentElement.querySelector("[data-track]");
+    if (!el || !cards) return undefined;
+    const measure = () => setCardsGap(Math.max(0, Math.round(el.getBoundingClientRect().bottom - cards.getBoundingClientRect().top)));
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(el.parentElement);
+    return () => observer.disconnect();
+  }, [desktop]);
   if (!desktop) return null;
   return (
-    <div className="pointer-events-none absolute inset-0 z-30 px-6 pt-28 lg:px-[var(--gx)] lg:pt-20 lg:pb-[calc(58dvh-312px)]" aria-hidden="true">
+    <div ref={ref} className="pointer-events-none absolute inset-0 z-30 px-6 pt-28 lg:px-[var(--gx)] lg:pt-20" style={{ paddingBottom: cardsGap }} aria-hidden="true">
       <div className="grid h-full w-full grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] gap-[3vw]">
         <RoadText active={active} overlay />
       </div>
@@ -1272,6 +1285,7 @@ function ProcessTrack({ offer = false, homeLook = false, onCta, ctaOpen = false,
         <div className="relative">
           <ol
             ref={trackRef}
+            data-track
             onScroll={pinned ? undefined : onTrackScroll}
             // Telefon (2026-10-19): karty w poziomym pasku przewijanym palcem (snap) zamiast długiej kolumny.
             className={`relative flex gap-6 px-6 md:max-lg:px-10 lg:gap-8 lg:px-[var(--gx)] ${pinned ? "w-max" : `-my-6 snap-x snap-mandatory scroll-px-6 md:max-lg:scroll-px-10 lg:scroll-px-[var(--gx)] overflow-x-auto pt-6 pb-12 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden`}`}
@@ -2146,7 +2160,7 @@ export default function Main67() {
   const [navigated, setNavigated] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButtonRef = useRef(null);
-  const [baseTitle] = useState(() => document.title);
+  const baseTitle = HOME_TITLE;
   // Przewinięcie do wykonania po wyrenderowaniu nowej strony: { top } albo { hash }. Pierwsze wejście z kotwicą
   // w adresie (np. /faq#online otwarte w nowej karcie) — do tej kotwicy.
   const pendingScroll = useRef(window.location.hash ? { hash: window.location.hash, initial: true } : null);
@@ -2386,7 +2400,7 @@ export default function Main67() {
 
   // Po wyrenderowaniu nowej strony, przed pierwszym malowaniem: tytuł karty, przewinięcie i fokus.
   useLayoutEffect(() => {
-    document.title = page ? `${page.title} — ${SITE_NAME}` : baseTitle;
+    document.title = page ? `${page.title} | ${SITE_NAME}` : baseTitle;
     const pending = pendingScroll.current;
     if (!pending) return;
     pendingScroll.current = null;
