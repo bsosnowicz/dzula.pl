@@ -50,3 +50,4 @@ W paczce jest tylko wersja docelowa (wcześniejsze warianty z eksploracji usuni�
 ## Do zrobienia przed publikacją
 
 Patrz `HANDOFF.md`, sekcja 3.
+# dzula.pl
