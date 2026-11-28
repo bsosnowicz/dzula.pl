@@ -61,29 +61,43 @@ nasłuchiwać na tym kontenerze.
 **Nowa podstrona** wymaga wpisu w trzech miejscach: `PAGES` w `src/versions/Main133.jsx`, `PAGE_META`
 w `vite.config.js` i `public/sitemap.xml`.
 
-## Wdrożenie
+## Wdrożenie (Cloudflare Pages)
 
-1. `npm ci && npm run build`
-2. Wgraj **zawartość** `dist/` razem z ukrytym plikiem `.htaccess` do katalogu głównego domeny
-   (np. `public_html/`).
-3. Konfiguracja serwera:
-   - **Apache:** wystarczy `.htaccess` z buildu (wymaga `mod_rewrite`). Zawiera przekierowania 301 i fallback
-     na `index.html`.
-   - **Nginx:** w bloku `server`:
+Strona jest na Cloudflare Pages podpiętym do tego repo:
 
-     ```nginx
-     rewrite ^/omnie/?$ /o-mnie permanent;
-     rewrite ^/kontakt-2/?$ /kontakt permanent;
-     rewrite ^/privacypolicy/?$ /polityka-prywatnosci permanent;
-     rewrite ^/wspolpraca/?$ /oferta permanent;
-     rewrite ^/media/?$ /o-mnie permanent;
-     location / {
-         try_files $uri $uri.html /index.html;
-     }
-     ```
+- **merge do `main`** → Cloudflare buduje i wdraża produkcję (dzula.pl),
+- **każdy pull request** → osobny podgląd pod adresem `*.pages.dev` (link pojawia się w PR),
+- **GitHub Actions** (`.github/workflows/ci.yml`) uruchamia lint i build przy każdym PR i pushu do `main`.
 
-4. Po wdrożeniu: zgłosić `https://dzula.pl/sitemap.xml` w Google Search Console i sprawdzić podgląd linku
-   w Facebook Sharing Debugger.
+Konfiguracja serwera jest w plikach w `public/`, które trafiają do buildu:
+
+- `_redirects`: przekierowania 301 ze starych adresów,
+- `_headers`: nagłówki bezpieczeństwa (w tym CSP) i cache plików z `assets/`.
+
+Nieznane adresy Cloudflare kieruje na `index.html` (tryb SPA, bo w buildzie nie ma `404.html`).
+Nowa domena zewnętrzna (fonty, skrypt, formularz) wymaga dopisania do `Content-Security-Policy` w `_headers`.
+
+Ustawienia projektu w Cloudflare: build `npm run build`, katalog `dist`, branch produkcyjny `main`.
+Wersję Node bierze z `.nvmrc`.
+
+## Jak wprowadzić poprawkę
+
+Nie pushuj bezpośrednio do `main`, bo każdy push to od razu wdrożenie na produkcję.
+
+```bash
+git switch main && git pull
+git switch -c poprawka/krotki-opis
+# zmiany, potem:
+npm run lint && npm run build
+git add -A && git commit -m "Krótki opis zmiany"
+git push -u origin poprawka/krotki-opis
+```
+
+Potem na GitHubie: **Pull request** → poczekaj na zielone CI i podgląd Cloudflare → sprawdź podgląd →
+**Merge**. Po merge'u produkcja aktualizuje się sama w ciągu ok. 1-2 minut.
+
+Po pierwszym wdrożeniu: zgłosić `https://dzula.pl/sitemap.xml` w Google Search Console i sprawdzić
+podgląd linku w Facebook Sharing Debugger.
 
 ## Przed publikacją
 

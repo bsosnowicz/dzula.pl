@@ -43,10 +43,12 @@ bez twierdzeń medycznych spoza briefu. Nie wymyślamy opinii, liczb ani histori
 
 Do ustalenia z Sebastianem po przejęciu domeny z JDM:
 
-1. **Domena, hosting, poczta.** Przy przenoszeniu DNS zachować rekordy MX (`kontakt@dzula.pl`).
+1. **Domena i poczta.** Hosting: Cloudflare Pages. Domenę z JDM trzeba podpiąć do Cloudflare; przy przenoszeniu DNS
+   zachować rekordy MX (`kontakt@dzula.pl`).
 2. **Wysyłka formularza.** Formularz tylko pokazuje komunikat „wysłano”
    (`useContactForm` w `src/versions/dzula4/x16/hooks.js`). Trzeba ustalić, na jaki adres mają trafiać
-   zgłoszenia i czym je wysyłać (PHP na hostingu albo zewnętrzna usługa). Po podpięciu wysyłki usunąć
+   zgłoszenia i czym je wysyłać (Cloudflare Pages Function z usługą e-mail albo zewnętrzny formularz;
+   nowa domena wymaga wpisu w CSP w `public/_headers`). Po podpięciu wysyłki usunąć
    dopisek o wersji demonstracyjnej pod formularzem.
 3. **Plakietka „4,9 · średnia ze 120 opinii w Google”** na O mnie (`src/versions/dzula4/OMnie.jsx`)
    to makieta. Trzeba ją podmienić na prawdziwe dane albo usunąć.
@@ -60,6 +62,6 @@ Do ustalenia z Sebastianem po przejęciu domeny z JDM:
      albo dojdzie analityka.
 6. **Zastrzeżenie w stopce** („Informacje… mają charakter wyłącznie informacyjny…”) nie było w briefie.
    Potrzebne potwierdzenie albo własne brzmienie.
-7. **Stare adresy WordPressa** mają przekierowania 301 w `public/.htaccess`:
+7. **Stare adresy WordPressa** mają przekierowania 301 w `public/_redirects`:
    `/omnie/` → `/o-mnie`, `/kontakt-2/` → `/kontakt`, `/privacypolicy` → `/polityka-prywatnosci`.
    Po wdrożeniu sprawdzić w Google Search Console, czy nie ma innych zaindeksowanych adresów.
