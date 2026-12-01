@@ -185,21 +185,7 @@ function Hero({ delay, title, lead }) {
 // zdanie briefu bywało tylko „Tak.” albo wstępem bez odpowiedzi). Treść wyłącznie z odpowiedzi w briefie, bez nowych
 // twierdzeń. Po kliknięciu — pełna odpowiedź z briefu (bez pierwszego zdania, gdy to samo „Tak.” / „Nie.”).
 // Komentarz (2026-11-03, audyt P2): bez długich myślników (kropka, dwukropek albo przecinek).
-const FAQ_SHORT = {
-  online: "Tak. Wywiad, analiza badań, konsultacje i raporty działają online równie dobrze.",
-  jadlospis: "Nie. Jadłospis to tylko jedno z możliwych narzędzi.",
-  kalorie: "Nie zawsze. To zależy od Twojego celu i sytuacji.",
-  kontakt: "Raz w tygodniu raport z informacją zwrotną, a między raportami pytania na bieżąco.",
-  minimum: "Bo zalecenia trzeba wdrożyć, sprawdzić w życiu i poprawić: 3 miesiące to jeden pełny cykl.",
-  "szesc-miesiecy": "Przy bardziej złożonych problemach i długoterminowych celach.",
-  "po-zakonczeniu": "Oceniamy efekty i razem decydujemy: działasz samodzielnie albo kontynuujemy.",
-  badania: "Nie. Jeśli masz aktualne wyniki, prześlij je, a jeśli nie, nie rób ich na zapas.",
-  leczenie: "Nie. Wspieram leczenie żywieniem, ale nie zastępuję lekarza.",
-  choroby: "Tak, jeśli problem może być wspierany żywieniowo. Każdy przypadek oceniam indywidualnie.",
-  pierwszenstwo: "Tak. Mogą zarezerwować kolejny etap przed osobami z listy.",
-  miejsca: "Dołączasz do listy oczekujących, a ja odezwę się, gdy zwolni się miejsce.",
-  raty: "Tak: 3 miesiące w 2 ratach, 6 miesięcy w 2 lub 3 ratach.",
-};
+// Krótkie odpowiedzi są w CMS-ie (pole „Krótka odpowiedź” pytania, item.short).
 // Pierwsze zdanie briefu pomijane w rozwinięciu, gdy to samo „Tak.” / „Nie.” / „Nie zawsze.” (powiedziane już w skrócie).
 const restOf = (a) => {
   const [first, rest] = splitAnswer(a);
@@ -209,7 +195,7 @@ const restOf = (a) => {
 // Pełna odpowiedź: krótkie zdanie + reszta z briefu.
 function FaqAnswer({ item, className = "" }) {
   if (item.body) return <div className={className}>{item.body}</div>;
-  const short = FAQ_SHORT[item.id] ?? splitAnswer(item.a)[0];
+  const short = item.short ?? splitAnswer(item.a)[0];
   const rest = restOf(item.a).replace(/(d)-/g, "$1‑");
   return (
     <div className={`text-[16px] leading-relaxed text-pretty lg:text-[20px] ${className}`} style={{ color: MUTED }}>

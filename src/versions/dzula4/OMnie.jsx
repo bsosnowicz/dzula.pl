@@ -8,6 +8,7 @@ import { ACCENT, ANCHOR, CREAM, CTA_BG, FLOOD, HERO_CTA, INK, MUTED, SOFT_LINE, 
 import { PageTop } from "./heroes/PageTop";
 import { ABOUT, asset } from "./x16/data";
 import { briefContent } from "../../data/content-brief";
+import { ABOUT_STATS, GOOGLE } from "../../data/cms";
 import { Btn, Rise } from "./x16/shared";
 import { BODY, H2, H3, HERO_H1, HERO_H1_SIZE } from "./x16/styles";
 
@@ -67,11 +68,8 @@ function Hero({ delay }) {
 // (komentarze do Wersji 3). Zostają trzy liczby, w jednym rzędzie od sm.
 // Komentarz (2026-11-16, komentarze Sebastiana do zakładki E): 5000+ konsultacji 1:1 zamiast „1200+ pacjentów”,
 // 55 tys.+ obserwujących (FB, IG, TikTok, YT) zamiast „85 tyś”.
-const STATS = [
-  ["7", "+", "lat pracy z pacjentami"],
-  ["5000", "+", "przeprowadzonych konsultacji 1:1"],
-  ["55", " tys.+", "obserwujących na Facebooku, Instagramie, TikToku i YouTube"],
-];
+// Od 2026-12: liczby z CMS-a (Sanity).
+const STATS = ABOUT_STATS;
 function Stats() {
   return (
     <section aria-label="W liczbach" className={`${WRAP_X} pb-20 lg:pb-32`}>
@@ -439,13 +437,13 @@ function Cases() {
           </Rise>
         ))}
       </div>
-      {/* TYMCZASOWA ocena i liczba opinii. */}
+      {/* Ocena i liczba opinii Google z CMS-a („ze 120”, ale „z 44”). */}
       <Rise className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-3xl border px-8 py-6" style={{ borderColor: SOFT_LINE }}>
         <span aria-hidden="true" className="text-[20px] tracking-[2px]" style={{ color: "#f2a33a" }}>
           ★★★★★
         </span>
-        <span className="text-[20px] font-bold">4,9</span>
-        <span style={{ color: MUTED }}>średnia ze 120 opinii w Google</span>
+        <span className="text-[20px] font-bold">{GOOGLE.rating}</span>
+        <span style={{ color: MUTED }}>średnia {GOOGLE.count >= 100 && GOOGLE.count < 200 ? "ze" : "z"} {GOOGLE.count} opinii w Google</span>
       </Rise>
     </section>
   );

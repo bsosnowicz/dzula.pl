@@ -2,53 +2,25 @@
 import { useEffect, useRef, useState } from "react";
 import StatsRow from "./StatsRow";
 import TestimonialDoodles from "./TestimonialDoodles";
+import { TESTIMONIALS as ITEMS } from "../../../data/cms";
 
-// TYMCZASOWE: opinie i imiona są przykładowe — do podmiany na prawdziwe opinie podopiecznych (zdjęcia ze stocków usunięte 2026-11-03).
-
-// Każda karta przesuwa się przy przewijaniu z własną prędkością (factor) i na własnej głębokości — jak na daylightcomputer.com.
-// top/left: środek karty w obszarze kart (od lg).
-const TESTIMONIALS = [
-  {
-    name: "Magda",
-    topic: "Redukcja masy ciała · 6 miesięcy",
-    quote: "Bez skrajności i bez zakazanych produktów. Wreszcie sposób jedzenia, który pasuje do mojego życia, a nie odwrotnie.",
-    factor: 0.725,
-    top: 8,
-    left: 58,
-  },
-  {
-    name: "Anna",
-    topic: "Redukcja masy ciała · 6 miesięcy",
-    quote: "Pierwszy raz schudłam bez liczenia każdego kęsa. Po pół roku wiem, co jeść, kiedy nikt mi tego nie rozpisuje.",
-    factor: 1.5,
-    top: 32,
-    left: 35,
-  },
-  {
-    name: "Marek",
-    topic: "Wyniki badań · 3 miesiące",
-    quote: "Ferrytyna wróciła do normy, a ja wreszcie nie jestem zmęczony po południu. Plan był ułożony pod moje badania, nie pod szablon.",
-    factor: 1.25,
-    top: 58,
-    left: 65,
-  },
-  {
-    name: "Katarzyna",
-    topic: "Przewód pokarmowy · 6 miesięcy",
-    quote: "Po latach wzdęć i odstawiania wszystkiego po kolei ktoś w końcu spojrzał na całość. Dziś jem więcej produktów niż przed współpracą.",
-    factor: 1,
-    top: 84,
-    left: 35,
-  },
-  {
-    name: "Tomasz",
-    topic: "Sposób odżywiania · 3 miesiące",
-    quote: "Pracuję po dwanaście godzin i myślałem, że zdrowe jedzenie nie jest dla mnie. Wystarczyło kilka dobrze dobranych zmian.",
-    factor: 1.5,
-    top: 108,
-    left: 52,
-  },
+// Opinie z CMS-a (Sanity). Każda karta przesuwa się przy przewijaniu z własną prędkością (factor) i na własnej głębokości —
+// jak na daylightcomputer.com. top/left: środek karty w obszarze kart, top w % wysokości bloku pięciu kart.
+// Szósta i kolejne opinie powtarzają ten sam wzór niżej (kolejny blok BLOCK_STEP% dalej); obszar kart rośnie SCALE razy,
+// a top przelicza się na % całego obszaru. Przy 5 opiniach SCALE = 1, czyli układ jak wcześniej.
+const LAYOUT = [
+  { factor: 0.725, top: 8, left: 58 },
+  { factor: 1.5, top: 32, left: 35 },
+  { factor: 1.25, top: 58, left: 65 },
+  { factor: 1, top: 84, left: 35 },
+  { factor: 1.5, top: 108, left: 52 },
 ];
+const BLOCK_STEP = 125;
+const TESTIMONIALS = ITEMS.map((t, i) => {
+  const { top, ...rest } = LAYOUT[i % LAYOUT.length];
+  return { ...t, ...rest, top: top + BLOCK_STEP * Math.floor(i / LAYOUT.length) };
+});
+const SCALE = 1 + (BLOCK_STEP / 100) * (Math.ceil(TESTIMONIALS.length / LAYOUT.length) - 1);
 
 // Telefon: karty stoją jedna pod drugą — przesunięcie paralaksy 35% wartości z komputera, żeby nie nachodziły na siebie.
 const MOBILE_PARALLAX = 0.35;
@@ -187,10 +159,10 @@ export default function TestimonialsSection({ rounded = false, light = false, ca
             <SplitTitle text={TITLE_B} shown={titleShown} delay={0.25} className="self-end text-[#9aa5b1] lg:mt-[0.1em]" />
           </h2>
 
-          <ul className={scatter ? "relative z-10 block h-[1080px] text-[20px] [perspective:900px] md:h-[50em]" : "relative z-10 mt-12 flex flex-col items-center gap-6 text-[20px] [perspective:900px] lg:mt-0 lg:block lg:h-[50em]"}>
+          <ul className={scatter ? "relative z-10 block h-[calc(1080px*var(--s))] text-[20px] [perspective:900px] md:h-[calc(50em*var(--s))]" : "relative z-10 mt-12 flex flex-col items-center gap-6 text-[20px] [perspective:900px] lg:mt-0 lg:block lg:h-[calc(50em*var(--s))]"} style={{ "--s": SCALE }}>
             {TESTIMONIALS.map((t, i) => (
               <li
-                key={t.name}
+                key={`${i}-${t.name}`}
                 ref={(el) => {
                   cardRefs.current[i] = el;
                 }}
@@ -198,7 +170,7 @@ export default function TestimonialsSection({ rounded = false, light = false, ca
                 style={
                   motion
                     ? // Telefon: karty bliżej środka (25% rozrzutu z komputera), żeby mieściły się na ekranie.
-                      { top: `${t.top}%`, left: `${50 + (t.left - 50) * spread}%`, zIndex: Math.round(t.factor * 20) }
+                      { top: `${t.top / SCALE}%`, left: `${50 + (t.left - 50) * spread}%`, zIndex: Math.round(t.factor * 20) }
                     : mobileCards
                       ? { transform: `rotate(${i % 2 ? 1.2 : -1.2}deg)`, willChange: "transform" }
                       : undefined

@@ -1,15 +1,15 @@
 // Kopia fb2/StatsRow.jsx dla Main Projekt Dzuła (2026-10-26) — wersja samodzielna, zmiany nie dotykają innych wersji.
 import { useEffect, useRef, useState } from "react";
+import { GOOGLE, HOME_STATS } from "../../../data/cms";
 
 // Liczby z briefu (+ opinie Google od klienta). Main - feedback (2026-10-21): bez „8/10 samodzielnych po współpracy”
 // — klient prosił o usunięcie tej statystyki. 2026-10-22: na jej miejsce „0 gotowych jadłospisów z szablonu” (z briefu:
 // „Nie jest to zakup jadłospisu ani zestawu uniwersalnych zaleceń”) — znów cztery, układ jak przed usunięciem.
 // 2026-11-16: „…z szablonu kopiuj-wklej” (komentarz Sebastiana: mocniej podkreśla indywidualne podejście).
+// Od 2026-12: trzy liczby i opinie Google z CMS-a (Sanity).
 const STATS = [
-  { value: 0, unit: "", label: "gotowych jadłospisów z szablonu kopiuj‑wklej" },
-  { value: 24, unit: "h", label: "na odpowiedź w dni robocze" },
-  { value: 100, unit: "%", label: "pacjentów prowadzę osobiście" },
-  { value: 44, unit: <Star />, unitLabel: "", label: "pozytywne opinie w Google", href: "https://share.google/Ds2vXVNMaZIHF5bos" },
+  ...HOME_STATS.map(({ value, unit, label }) => ({ value, unit: unit ?? "", label })),
+  { value: GOOGLE.count, unit: <Star />, unitLabel: "", label: "pozytywne opinie w Google", href: GOOGLE.url },
 ];
 
 function Star() {

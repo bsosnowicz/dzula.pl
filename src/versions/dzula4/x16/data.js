@@ -1,5 +1,6 @@
 // Kopia x16/data.js dla Main Projekt Dzuła (2026-10-26) — wersja samodzielna, zmiany nie dotykają innych wersji.
 import { briefContent as content } from "../../../data/content-brief";
+import { PHOTOS } from "../../../data/cms";
 
 // ══ Wspólne dane 16 podstron (Main100–Main103, 2026-10-22) ═══════════════════════════════════════════════════════════
 // Treści z content-brief (brief.pdf + mail klienta). Copy lekko przeredagowane tylko tam, gdzie oznaczono („redakcja”):
@@ -78,12 +79,13 @@ export const AFTER_SEND = `${CONTACT.steps[2].text} ${CONTACT.form.sentText.spli
 export const asset = (path) => `${import.meta.env.BASE_URL}${path.replace(/^\//, "")}`;
 // Zdjęcia (TYMCZASOWE — do podmiany na neutralne od klienta).
 export const PHOTO = {
-  studio: { src: asset("photos/portret-studio.jpg"), pos: "50% 25%", alt: "Sebastian Dzuła" },
+  // Portrety z CMS-a (src, pos z punktu skupienia ustawionego w Sanity).
+  studio: { ...PHOTOS.studio, alt: "Sebastian Dzuła" },
   cutout: { src: asset("photos/hero-figma.png"), pos: "50% 0%", alt: "Sebastian Dzuła" },
-  mysliciel: { src: asset("photos/portret-mysliciel.webp"), pos: "50% 20%", alt: "Sebastian Dzuła" },
-  gala: { src: asset("photos/gala-red-carpet.jpg"), pos: "50% 18%", alt: "Sebastian Dzuła na gali" },
-  stage: { src: asset("photos/stage-konferencja.jpg"), pos: "50% 85%", alt: "Sebastian Dzuła na scenie podczas wykładu" },
-  podcast: { src: asset("photos/podcast-cityfit.jpg"), pos: "50% 40%", alt: "Sebastian Dzuła w studiu podcastu" },
+  mysliciel: { ...PHOTOS.mysliciel, alt: "Sebastian Dzuła" },
+  gala: { ...PHOTOS.gala, alt: "Sebastian Dzuła na gali" },
+  stage: { ...PHOTOS.stage, alt: "Sebastian Dzuła na scenie podczas wykładu" },
+  podcast: { ...PHOTOS.podcast, alt: "Sebastian Dzuła w studiu podcastu" },
   panel: { src: asset("photos/panel-dyskusyjny.jpg"), pos: "50% 0%", alt: "Sebastian Dzuła mówi do mikrofonu na scenie" },
   studioZero: { src: asset("photos/studio-zero.jpg"), pos: "50% 0%", alt: "Sebastian Dzuła w studiu nagraniowym" },
   podpis: { src: asset("brand/podpis.webp"), alt: `Podpis: ${content.hero.name}` },

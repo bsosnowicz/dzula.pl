@@ -1,3 +1,6 @@
+# Panel CMS (Sanity Studio, logowanie po stronie Sanity)
+/admin https://dzula.sanity.studio/ 302
+/admin/ https://dzula.sanity.studio/ 302
 /omnie /o-mnie 301
 /omnie/ /o-mnie 301
 /kontakt-2 /kontakt 301

@@ -1,5 +1,7 @@
 // Treść dla V31/V32 — zgodna z brief.pdf (struktura landingu skonsolidowana
 // z pięciu stron brief'u: Start, Współpraca, O mnie, FAQ, Kontakt).
+// Ceny, FAQ, przemiany pacjentów i galeria mediów przychodzą z CMS-a (Sanity) — src/data/cms.js.
+import { FAQ_GROUPS, FAQ_ITEMS, MEDIA_PHOTOS, PATIENT_CASES, PRICES } from "./cms";
 
 // Zdjęcia z public/ względem adresu strony (lokalnie "/", u klienta podfolder prototypu).
 const asset = (path) => import.meta.env.BASE_URL + path.slice(1);
@@ -99,7 +101,7 @@ export const briefContent = {
       ],
     ],
     // Twarde spacje (NBSP): kwota nie odrywa się od waluty, "2 × 3 miesiące" nie łamie się w środku.
-    payment: ["Jednorazowo lub w 2 ratach.", "Jednorazowo lub w 2–3 ratach. Taniej niż 2 × 3 miesiące (2800 zł)."],
+    payment: ["Jednorazowo lub w 2 ratach.", `Jednorazowo lub w 2–3 ratach. Taniej niż 2 × 3 miesiące (${PRICES.twoShort.replace(" ", "\u00a0")}).`],
     // Na etap: liczba cotygodniowych raportów i gdzie w etapie wypada konsultacja ("start" | "mid" | "end").
     stages: [
       [{ reports: 0, consult: "start" }, { reports: 5 }, { reports: 1, consult: "mid" }, { reports: 6 }, { reports: 0, end: true }],
@@ -253,10 +255,10 @@ export const briefContent = {
       "Dostępne są dwa warianty współpracy. Oba obejmują analizę, konsultacje, stały kontakt, raporty i możliwość aktualizacji planu — różnią się czasem pracy, liczbą konsultacji i zakresem możliwych etapów.",
     tiers: [
       {
-        name: "Indywidualna współpraca 1:1",
+        name: PRICES.short.name,
         duration: "3 miesiące",
-        price: "1400 zł",
-        payment: "Płatność jednorazowa lub w 2 ratach.",
+        price: PRICES.short.price,
+        payment: PRICES.short.payment,
         timeline: [
           { label: "Start", text: "Wywiad → analiza → pierwsza konsultacja → ustalenie priorytetów" },
           { label: "Tydzień 1–5", text: "Wdrożenie pierwszych działań → cotygodniowe raporty → bieżące korekty" },
@@ -275,11 +277,11 @@ export const briefContent = {
           "Możemy przejść pełny cykl: analiza → wdrożenie → ocena → korekta. Zamiast przygotować plan i zostawić Cię z nim samemu, mamy czas sprawdzić, jak rzeczywiście funkcjonuje.",
       },
       {
-        name: "Rozszerzona współpraca 1:1",
+        name: PRICES.long.name,
         duration: "6 miesięcy",
-        price: "2500 zł",
-        priceNote: "Dwa okresy po 3 miesiące kosztowałyby łącznie 2800 zł.",
-        payment: "Płatność jednorazowa lub w 2–3 ratach.",
+        price: PRICES.long.price,
+        priceNote: `Dwa okresy po 3 miesiące kosztowałyby łącznie ${PRICES.twoShort}.`,
+        payment: PRICES.long.payment,
         featured: true,
         timeline: [
           { label: "Miesiąc 1", text: "Analiza sytuacji, ustalenie priorytetów i pierwsze zmiany" },
@@ -415,84 +417,9 @@ export const briefContent = {
 
   faq: {
     title: "Najczęstsze pytania",
-    // Pełna lista z podstrony FAQ w brief.pdf (13 pytań). id = kotwica na podstronie (/faq#online otwiera to pytanie),
-    // groups = kategorie na podstronie FAQ w Main.
-    items: [
-      {
-        id: "online",
-        q: "Czy konsultacja i współpraca online jest równie skuteczna jak stacjonarna?",
-        a: "Tak. Wywiad, analiza wyników badań, konsultacje, raporty i bieżący kontakt mogą być skutecznie prowadzone online. Dzięki temu możemy regularnie analizować sytuację bez dojazdów, a wszystkie materiały masz w jednym miejscu.",
-      },
-      {
-        id: "jadlospis",
-        q: "Czy muszę korzystać z jadłospisu?",
-        a: "Nie. Jadłospis jest jednym z możliwych narzędzi. Jeżeli lepiej sprawdzi się elastyczny schemat posiłków, konkretne zasady komponowania dań albo stopniowe modyfikowanie obecnego sposobu jedzenia, możemy pracować właśnie w ten sposób.",
-      },
-      {
-        id: "kalorie",
-        q: "Czy będę musiał ważyć jedzenie i liczyć kalorie?",
-        a: "Nie zawsze. Sposób pracy dobieramy do Twojego celu i sytuacji. U części osób liczenie przez pewien czas może być pomocne, u innych nie będzie potrzebne. Nie jest ono celem samym w sobie.",
-      },
-      {
-        id: "kontakt",
-        q: "Jak wygląda kontakt podczas współpracy?",
-        a: "Co tydzień przesyłasz raport z podsumowaniem ostatnich dni. Analizuję go i przekazuję informację zwrotną. Między raportami możesz zadawać pytania o realizację planu i sytuacje, które pojawiają się w trakcie. Na wiadomości odpowiadam w dni robocze, standardowo w ciągu 24 godzin.",
-      },
-      {
-        id: "minimum",
-        q: "Dlaczego współpraca trwa minimum 3 miesiące?",
-        a: "Samo przygotowanie zaleceń zwykle nie jest największym problemem. Potrzebujemy czasu na ich wdrożenie, sprawdzenie w codziennym życiu, ocenę efektów i ewentualne zmiany. Trzy miesiące pozwalają przejść przez pełny pierwszy cykl współpracy.",
-      },
-      {
-        id: "szesc-miesiecy",
-        q: "Kiedy wybrać 6 miesięcy?",
-        a: "Wariant 6-miesięczny jest szczególnie przydatny przy bardziej złożonych problemach i długoterminowych celach. Daje więcej czasu na przejście przez kilka etapów, większe modyfikacje planu, utrwalenie zachowań i zwiększenie samodzielności.",
-      },
-      {
-        id: "po-zakonczeniu",
-        q: "Co dzieje się po zakończeniu współpracy?",
-        a: "Pod koniec procesu oceniamy, co zostało osiągnięte i czy dalsze prowadzenie rzeczywiście wniesie dodatkową wartość. Jeśli możesz działać samodzielnie, kończymy współpracę. Jeśli potrzebny jest kolejny etap, możemy ją kontynuować, a warunki ustalam indywidualnie.",
-      },
-      {
-        id: "badania",
-        q: "Czy przed rozpoczęciem współpracy muszę wykonać badania?",
-        a: "Nie. Jeśli masz aktualne wyniki badań, prześlij je do analizy. Jeżeli ich nie masz, nie wykonuj przypadkowego pakietu badań na wszelki wypadek. Po analizie wywiadu ocenię, czy warto omówić z lekarzem dodatkową diagnostykę.",
-      },
-      {
-        id: "leczenie",
-        q: "Czy zajmujesz się leczeniem chorób?",
-        a: "Dietetyk nie zastępuje lekarza. Mogę wspierać leczenie odpowiednio dobranym żywieniem i suplementacją oraz pomóc uporządkować informacje, wyniki i dalsze działania. Jeżeli problem wymaga diagnostyki lub leczenia lekarskiego, zaznaczam to podczas współpracy.",
-      },
-      {
-        id: "choroby",
-        q: "Czy mogę się zgłosić, jeśli mam chorobę przewlekłą, alergię lub nietolerancję?",
-        a: "Tak, o ile problem mieści się w zakresie pracy dietetyka i może być wspierany żywieniowo. Każdy przypadek oceniam indywidualnie. Jeżeli wymaga równoległego prowadzenia przez lekarza lub innego specjalistę, mówię o tym wprost.",
-      },
-      {
-        id: "pierwszenstwo",
-        q: "Czy obecni pacjenci mają pierwszeństwo przed listą oczekujących?",
-        a: "Tak. Osoby w aktywnej współpracy mogą zarezerwować kolejny etap przed przyjęciem nowej osoby z listy oczekujących. Decyzję o kontynuacji ustalamy najpóźniej 14 dni przed końcem aktualnego procesu.",
-      },
-      {
-        id: "miejsca",
-        q: "Co jeśli wszystkie miejsca są zajęte?",
-        a: "Każdego pacjenta prowadzę osobiście, dlatego liczba miejsc jest ograniczona. Jeżeli nie mogę teraz rozpocząć nowej współpracy, możesz dołączyć do listy oczekujących. Skontaktuję się z Tobą, kiedy pojawi się możliwość rozpoczęcia pracy.",
-      },
-      {
-        id: "raty",
-        q: "Czy mogę płacić w ratach?",
-        a: "Tak. Współpraca 3-miesięczna może być opłacona jednorazowo lub w 2 ratach, a 6-miesięczna jednorazowo lub w 2 albo 3 ratach.",
-      },
-    ],
-    groups: [
-      {
-        id: "pytania-wspolpraca",
-        title: "Jak wygląda współpraca",
-        items: ["online", "jadlospis", "kalorie", "kontakt", "minimum", "szesc-miesiecy", "po-zakonczeniu"],
-      },
-      { id: "pytania-zdrowie", title: "Zdrowie i badania", items: ["badania", "leczenie", "choroby"] },
-      { id: "pytania-miejsca", title: "Miejsca i płatności", items: ["pierwszenstwo", "miejsca", "raty"] },
-    ],
+    // Pytania i kategorie — w CMS-ie (src/data/cms.js). id = kotwica na podstronie (/faq#online otwiera to pytanie).
+    items: FAQ_ITEMS,
+    groups: FAQ_GROUPS,
   },
 
   contact: {
@@ -675,19 +602,8 @@ export const briefContent = {
       label: "Media i wystąpienia",
       title: "Edukuję również poza gabinetem",
       lead: "Występuję na konferencjach, w telewizji i w internecie. Biorę udział w programach, podcastach i innych formatach edukacyjnych, w których mówię o zdrowiu i odżywianiu bez mitów: merytorycznie, w oparciu o naukę, ale przystępnie i tak, żeby dało się to zastosować w praktyce.",
-      // Podpisy = formaty z briefu (bez nazw wydarzeń i programów, których brief nie podaje).
-      // position = kadr zdjęcia (object-position) w pionowej karcie 3:4.
-      photos: [
-        {
-          src: asset("/photos/stage-konferencja.jpg"),
-          caption: "Konferencje",
-          alt: "Sebastian Dzuła na scenie podczas wykładu na konferencji",
-          position: "50% 85%",
-        },
-        { src: asset("/photos/podcast-cityfit.jpg"), caption: "Podcasty", alt: "Sebastian Dzuła w studiu podcastu CityFit", position: "50% 40%" },
-        { src: asset("/photos/panel-dyskusyjny.jpg"), caption: "Wystąpienia", alt: "Sebastian Dzuła mówi do mikrofonu na scenie", position: "50% 0%" },
-        { src: asset("/photos/studio-zero.jpg"), caption: "Programy i wywiady", alt: "Sebastian Dzuła w studiu nagraniowym", position: "50% 0%" },
-      ],
+      // Galeria „Media i wystąpienia” — w CMS-ie (src/data/cms.js).
+      photos: MEDIA_PHOTOS,
       // CTA z briefu: "Kontakt w sprawie wystąpień (link do standardowego formularza kontaktowego)".
       contactTitle: "Kontakt w sprawie wystąpień",
       contactText:
@@ -1017,7 +933,7 @@ export const briefContent = {
         ["Analiza nowych wyników", true, true],
         ["Możliwość pracy wieloetapowej", false, "rozszerzona"],
         ["Praca nad samodzielnością", false, "rozszerzona"],
-        ["Cena", "1400 zł", "2500 zł"],
+        ["Cena", PRICES.short.price, PRICES.long.price],
         ["Najlepiej sprawdzi się", "większość problemów wymagających prowadzenia", "bardziej złożone i długoterminowe cele"],
       ],
     },
@@ -1041,31 +957,8 @@ export const briefContent = {
 
   // Podstrona „O mnie” 1:1 z brief.pdf (strony 13–16) — w „feedback v2” (Main75). Jedyna zmiana: literówka
   // „współpracuje” → „współpracuję” (Doświadczenie kliniczne). Sekcja wystąpień: offerPage.speaking.
-  // Przemiany pacjentów — od Sebastiana (mail 2026-11-26): „autentyczne, zmienione imiona”. Teksty 1:1 z maila;
-  // w „effect” fragmenty pogrubione w mailu oznaczone jako { b: "…" }.
-  patientCases: [
-    {
-      name: "Lucyna",
-      problem: "Lucyna zmagała się z anemią i pogarszającym się samopoczuciem, mimo aktywnego stylu życia. Przyjmowanie żelaza powodowało wzdęcia, a dotychczasowe działania nie rozwiązywały problemu. W tle były mięśniaki macicy i planowana operacja jej usunięcia.",
-      goal: "Priorytetem było przygotowanie żywieniowe do operacji, uzupełnianie niedoborów i wsparcie rekonwalescencji. Dopasowaliśmy jedzenie oraz suplementację do wyników i tolerancji przewodu pokarmowego. Pracę nad sylwetką podporządkowaliśmy aktualnym potrzebom zdrowotnym.",
-      change: "Uporządkowaliśmy odżywianie i przygotowanie do zabiegu, uwzględniając żywieniowe elementy protokołu ERAS. Po operacji dostosowaliśmy plan do regeneracji i stopniowego powrotu do codzienności. Gdy stan zdrowia się poprawił, mogliśmy skupić się na sylwetce, budowaniu mięśni i sprawności.",
-      effect: ["Dziesięć tygodni po operacji hemoglobina wynosiła ", { b: "13,5 g/dl" }, ", a ferrytyna ", { b: "46,7 ng/ml" }, ". Lucyna zgłaszała lepsze samopoczucie, kondycję oraz mocniejsze włosy i paznokcie. Leczenie operacyjne i wsparcie żywieniowe pozwoliły jej przejść do kolejnego etapu dbania o zdrowie."],
-    },
-    {
-      name: "Monika",
-      problem: "Pani Monika od około dziesięciu lat zmagała się z bólami brzucha, wzdęciami i obawą przed jedzeniem. Jadła głównie wegetariańsko, miała niską ferrytynę, wypadające włosy i słabe paznokcie. Chciała schudnąć, ale większe porcje budziły lęk przed przybieraniem na wadze.",
-      goal: "Chcieliśmy przywrócić komfort po posiłkach, poprawić odżywienie i przeprowadzić redukcję dopasowaną do jej życia. Uwzględniliśmy pracę, aktywność oraz ograniczenia związane z łuszczycowym zapaleniem stawów. Ważnym celem było odzyskanie swobody jedzenia, również podczas wyjazdów i spotkań ze znajomymi.",
-      change: "Wprowadziliśmy pełniejsze, sycące posiłki i stopniowo przeszliśmy od jadłospisu do samodzielnych wyborów. Zadbaliśmy o białko i uzupełnianie żelaza, istotnie podnosząc ferrytynę przy zachowaniu diety głównie wegetariańskiej. Monika nauczyła się oceniać postępy również przez siłę, sprawność i samopoczucie, bez uzależniania satysfakcji od liczby na wadze.",
-      effect: ["Monika zgłosiła ", { b: "9 cm mniej w obwodzie brzucha" }, ", ustąpienie dolegliwości jelitowych, więcej energii oraz poprawę kondycji włosów i paznokci. Jak napisała: ", { b: "„Po latach znowu cieszę się jedzeniem i się go nie boję!”" }],
-    },
-    {
-      name: "Paweł",
-      problem: "Pan Paweł chciał poprawić zdrowie i sylwetkę, ale obawiał się większej ilości jedzenia i produktów uznawanych za „niezdrowe”. Zmagał się z zaburzeniami lękowymi i depresyjnymi, zmęczeniem oraz dolegliwościami trawiennymi. Kolejne konsultacje, diagnostyka spadków glukozy i zaburzeń gospodarki wapniowej oraz operacja pęcherzyka żółciowego dodatkowo utrudniały codzienne funkcjonowanie.",
-      goal: "Celem było stworzenie sposobu odżywiania, który wspiera zdrowie i daje się utrzymać również w trudniejszych okresach. Pracowaliśmy nad poprawą wyników, energii i relacji z jedzeniem, uwzględniając leczenie oraz aktualne możliwości. Zależało nam, żeby dbanie o siebie przestało oznaczać nieustanną kontrolę i presję.",
-      change: "Stopniowo zwiększyliśmy podaż energii i różnorodność posiłków, oswajając obawy związane z jedzeniem. W epizodach depresyjnych upraszczaliśmy plan i korzystaliśmy z gotowych produktów, stawiając zdrowie psychiczne na pierwszym miejscu. Gdy wróciły siły i przyjemność z ruchu, dopasowaliśmy odżywianie do coraz większej aktywności, aż po bieganie dystansu półmaratonu.",
-      effect: ["Paweł obserwował poprawę lipidogramu, snu, komfortu trawiennego i wydolności, a wypracowane nawyki pozwalały mu funkcjonować bez ciągłego liczenia kalorii. Podsumował to słowami: ", { b: "„Mam poczucie, że wszystko jest wreszcie na swoim miejscu i odzyskałem swoje życie.”" }],
-    },
-  ],
+  // Przemiany pacjentów (autentyczne, zmienione imiona) — w CMS-ie (src/data/cms.js).
+  patientCases: PATIENT_CASES,
 
   aboutPage: {
     title: "Dietetyk kliniczny. Nauka, praktyka i zdrowy rozsądek.",

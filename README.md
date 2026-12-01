@@ -13,6 +13,7 @@ Wymagany Node 22.
 
 ```bash
 npm ci
+cp .env.local.example .env.local   # wpisz SANITY_READ_TOKEN (patrz „Panel CMS”)
 npm run dev       # http://localhost:5174
 npm run lint      # oxlint
 npm run build     # -> dist/
@@ -38,7 +39,8 @@ Routing działa w przeglądarce (History API). Stare adresy (`/wspolpraca`, `/me
 
 | Co | Plik |
 |---|---|
-| Treści strony | `src/data/content-brief.js` |
+| Ceny, FAQ, opinie, przemiany pacjentów, liczby, zdjęcia | **panel CMS** (`/admin`, patrz niżej) |
+| Pozostałe treści strony | `src/data/content-brief.js` |
 | Treści w stopce i sekcji „O mnie” na stronie głównej | `src/versions/dzula4/fb2/data/content-brief.js` (kopia pliku wyżej, zmieniaj oba) |
 | Regulamin i polityka prywatności | `src/data/legal.js` |
 | Strona główna, nawigacja, routing (`PAGES`) | `src/versions/Main133.jsx` |
@@ -50,6 +52,53 @@ Routing działa w przeglądarce (History API). Stare adresy (`/wspolpraca`, `/me
 
 Strona przewija się w kontenerze `.overflow-auto`, nie w `window`. Kod reagujący na przewijanie musi
 nasłuchiwać na tym kontenerze.
+
+## Panel CMS (Sanity)
+
+Część treści edytuje się w panelu **https://dzula.sanity.studio** (`dzula.pl/admin` przekierowuje tam): ceny wariantów,
+FAQ (z krótkimi odpowiedziami), opinie na stronie głównej, ocena i liczba opinii Google, przemiany pacjentów, liczby
+na stronie głównej i O mnie, portrety i galeria „Media i wystąpienia”. Reszta jest w kodzie.
+
+Jak to działa: cała treść to jeden dokument `strona` w projekcie Sanity `07aze2ue` (dataset `production`). Przed
+`dev` i `build` skrypt `scripts/fetch-content.mjs` pobiera **opublikowaną** wersję do `src/data/cms.json` (plik
+w `.gitignore`), a `src/data/cms.js` zamienia ją na dane dla komponentów. Strona zostaje statyczna: przeglądarka
+odwiedzającego nie łączy się z Sanity, a zdjęcia idą z `cdn.sanity.io`. Brak tokena, brak dokumentu albo pustego pola
+przerywa build, więc pusta strona nie trafi na produkcję. Po publikacji w panelu webhook uruchamia nowy build w
+Cloudflare (ok. 1–2 min).
+
+| Co | Gdzie |
+|---|---|
+| Schemat pól panelu | `studio/schemaTypes/strona.js` |
+| Konfiguracja panelu | `studio/sanity.config.js`, `studio/sanity.cli.js` |
+| Pobieranie treści | `scripts/fetch-content.mjs` → `src/data/cms.json` → `src/data/cms.js` |
+| Jednorazowa migracja treści | `scripts/migrate-to-sanity.mjs` + `scripts/cms-seed.json` |
+
+```bash
+npm run studio          # panel lokalnie: http://localhost:3333 (najpierw: cd studio && npm ci && npx sanity login)
+npm run studio:deploy   # publikuje panel na dzula.sanity.studio
+npm run content         # samo pobranie treści z Sanity
+```
+
+**Nowe pole w panelu** wymaga zmiany w trzech miejscach: schemat (`studio/schemaTypes/strona.js`, potem
+`npm run studio:deploy`), zapytanie w `scripts/fetch-content.mjs` i `src/data/cms.js`.
+
+### Bezpieczeństwo
+
+- Na dzula.pl nie ma logowania ani backendu. Logowanie do panelu obsługuje Sanity (konto Google z włączonym 2FA),
+  a dostęp mają tylko osoby zaproszone do projektu.
+- Dataset jest **prywatny**: bez tokena nie da się odczytać treści ani wersji roboczych.
+- Build używa tokena **tylko do odczytu** (rola Viewer) `SANITY_READ_TOKEN`: zmienna w Cloudflare Pages, sekret
+  w GitHub Actions, lokalnie w `.env.local`. Nigdy w repo.
+- Token z prawem zapisu jest potrzebny tylko do `npm run migrate` i trzeba go usunąć zaraz po migracji.
+- CORS w Sanity dopuszcza tylko `https://dzula.sanity.studio` (i `http://localhost:3333` do pracy lokalnej).
+- Treść z CMS-a React wstawia jako tekst (żadnego `dangerouslySetInnerHTML`). Linki w panelu przyjmują tylko `https:`.
+- Panel nie pozwala usunąć ani cofnąć publikacji dokumentu `strona`.
+
+### Kopia zapasowa
+
+```bash
+cd studio && npx sanity dataset export production ../backup-$(date +%F).tar.gz
+```
 
 ## SEO
 

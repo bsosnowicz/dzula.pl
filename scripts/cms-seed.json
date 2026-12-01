@@ -1,0 +1,266 @@
+{
+  "prices": {
+    "short": {
+      "name": "Indywidualna współpraca 1:1",
+      "price": 1400,
+      "payment": "Płatność jednorazowa lub w 2 ratach."
+    },
+    "long": {
+      "name": "Rozszerzona współpraca 1:1",
+      "price": 2500,
+      "payment": "Płatność jednorazowa lub w 2–3 ratach."
+    }
+  },
+  "faqGroups": [
+    {
+      "id": "pytania-wspolpraca",
+      "title": "Jak wygląda współpraca",
+      "items": [
+        {
+          "id": "online",
+          "q": "Czy konsultacja i współpraca online jest równie skuteczna jak stacjonarna?",
+          "short": "Tak. Wywiad, analiza badań, konsultacje i raporty działają online równie dobrze.",
+          "a": "Tak. Wywiad, analiza wyników badań, konsultacje, raporty i bieżący kontakt mogą być skutecznie prowadzone online. Dzięki temu możemy regularnie analizować sytuację bez dojazdów, a wszystkie materiały masz w jednym miejscu."
+        },
+        {
+          "id": "jadlospis",
+          "q": "Czy muszę korzystać z jadłospisu?",
+          "short": "Nie. Jadłospis to tylko jedno z możliwych narzędzi.",
+          "a": "Nie. Jadłospis jest jednym z możliwych narzędzi. Jeżeli lepiej sprawdzi się elastyczny schemat posiłków, konkretne zasady komponowania dań albo stopniowe modyfikowanie obecnego sposobu jedzenia, możemy pracować właśnie w ten sposób."
+        },
+        {
+          "id": "kalorie",
+          "q": "Czy będę musiał ważyć jedzenie i liczyć kalorie?",
+          "short": "Nie zawsze. To zależy od Twojego celu i sytuacji.",
+          "a": "Nie zawsze. Sposób pracy dobieramy do Twojego celu i sytuacji. U części osób liczenie przez pewien czas może być pomocne, u innych nie będzie potrzebne. Nie jest ono celem samym w sobie."
+        },
+        {
+          "id": "kontakt",
+          "q": "Jak wygląda kontakt podczas współpracy?",
+          "short": "Raz w tygodniu raport z informacją zwrotną, a między raportami pytania na bieżąco.",
+          "a": "Co tydzień przesyłasz raport z podsumowaniem ostatnich dni. Analizuję go i przekazuję informację zwrotną. Między raportami możesz zadawać pytania o realizację planu i sytuacje, które pojawiają się w trakcie. Na wiadomości odpowiadam w dni robocze, standardowo w ciągu 24 godzin."
+        },
+        {
+          "id": "minimum",
+          "q": "Dlaczego współpraca trwa minimum 3 miesiące?",
+          "short": "Bo zalecenia trzeba wdrożyć, sprawdzić w życiu i poprawić: 3 miesiące to jeden pełny cykl.",
+          "a": "Samo przygotowanie zaleceń zwykle nie jest największym problemem. Potrzebujemy czasu na ich wdrożenie, sprawdzenie w codziennym życiu, ocenę efektów i ewentualne zmiany. Trzy miesiące pozwalają przejść przez pełny pierwszy cykl współpracy."
+        },
+        {
+          "id": "szesc-miesiecy",
+          "q": "Kiedy wybrać 6 miesięcy?",
+          "short": "Przy bardziej złożonych problemach i długoterminowych celach.",
+          "a": "Wariant 6-miesięczny jest szczególnie przydatny przy bardziej złożonych problemach i długoterminowych celach. Daje więcej czasu na przejście przez kilka etapów, większe modyfikacje planu, utrwalenie zachowań i zwiększenie samodzielności."
+        },
+        {
+          "id": "po-zakonczeniu",
+          "q": "Co dzieje się po zakończeniu współpracy?",
+          "short": "Oceniamy efekty i razem decydujemy: działasz samodzielnie albo kontynuujemy.",
+          "a": "Pod koniec procesu oceniamy, co zostało osiągnięte i czy dalsze prowadzenie rzeczywiście wniesie dodatkową wartość. Jeśli możesz działać samodzielnie, kończymy współpracę. Jeśli potrzebny jest kolejny etap, możemy ją kontynuować, a warunki ustalam indywidualnie."
+        }
+      ]
+    },
+    {
+      "id": "pytania-zdrowie",
+      "title": "Zdrowie i badania",
+      "items": [
+        {
+          "id": "badania",
+          "q": "Czy przed rozpoczęciem współpracy muszę wykonać badania?",
+          "short": "Nie. Jeśli masz aktualne wyniki, prześlij je, a jeśli nie, nie rób ich na zapas.",
+          "a": "Nie. Jeśli masz aktualne wyniki badań, prześlij je do analizy. Jeżeli ich nie masz, nie wykonuj przypadkowego pakietu badań na wszelki wypadek. Po analizie wywiadu ocenię, czy warto omówić z lekarzem dodatkową diagnostykę."
+        },
+        {
+          "id": "leczenie",
+          "q": "Czy zajmujesz się leczeniem chorób?",
+          "short": "Nie. Wspieram leczenie żywieniem, ale nie zastępuję lekarza.",
+          "a": "Dietetyk nie zastępuje lekarza. Mogę wspierać leczenie odpowiednio dobranym żywieniem i suplementacją oraz pomóc uporządkować informacje, wyniki i dalsze działania. Jeżeli problem wymaga diagnostyki lub leczenia lekarskiego, zaznaczam to podczas współpracy."
+        },
+        {
+          "id": "choroby",
+          "q": "Czy mogę się zgłosić, jeśli mam chorobę przewlekłą, alergię lub nietolerancję?",
+          "short": "Tak, jeśli problem może być wspierany żywieniowo. Każdy przypadek oceniam indywidualnie.",
+          "a": "Tak, o ile problem mieści się w zakresie pracy dietetyka i może być wspierany żywieniowo. Każdy przypadek oceniam indywidualnie. Jeżeli wymaga równoległego prowadzenia przez lekarza lub innego specjalistę, mówię o tym wprost."
+        }
+      ]
+    },
+    {
+      "id": "pytania-miejsca",
+      "title": "Miejsca i płatności",
+      "items": [
+        {
+          "id": "pierwszenstwo",
+          "q": "Czy obecni pacjenci mają pierwszeństwo przed listą oczekujących?",
+          "short": "Tak. Mogą zarezerwować kolejny etap przed osobami z listy.",
+          "a": "Tak. Osoby w aktywnej współpracy mogą zarezerwować kolejny etap przed przyjęciem nowej osoby z listy oczekujących. Decyzję o kontynuacji ustalamy najpóźniej 14 dni przed końcem aktualnego procesu."
+        },
+        {
+          "id": "miejsca",
+          "q": "Co jeśli wszystkie miejsca są zajęte?",
+          "short": "Dołączasz do listy oczekujących, a ja odezwę się, gdy zwolni się miejsce.",
+          "a": "Każdego pacjenta prowadzę osobiście, dlatego liczba miejsc jest ograniczona. Jeżeli nie mogę teraz rozpocząć nowej współpracy, możesz dołączyć do listy oczekujących. Skontaktuję się z Tobą, kiedy pojawi się możliwość rozpoczęcia pracy."
+        },
+        {
+          "id": "raty",
+          "q": "Czy mogę płacić w ratach?",
+          "short": "Tak: 3 miesiące w 2 ratach, 6 miesięcy w 2 lub 3 ratach.",
+          "a": "Tak. Współpraca 3-miesięczna może być opłacona jednorazowo lub w 2 ratach, a 6-miesięczna jednorazowo lub w 2 albo 3 ratach."
+        }
+      ]
+    }
+  ],
+  "testimonials": [
+    {
+      "name": "Magda",
+      "topic": "Redukcja masy ciała · 6 miesięcy",
+      "quote": "Bez skrajności i bez zakazanych produktów. Wreszcie sposób jedzenia, który pasuje do mojego życia, a nie odwrotnie."
+    },
+    {
+      "name": "Anna",
+      "topic": "Redukcja masy ciała · 6 miesięcy",
+      "quote": "Pierwszy raz schudłam bez liczenia każdego kęsa. Po pół roku wiem, co jeść, kiedy nikt mi tego nie rozpisuje."
+    },
+    {
+      "name": "Marek",
+      "topic": "Wyniki badań · 3 miesiące",
+      "quote": "Ferrytyna wróciła do normy, a ja wreszcie nie jestem zmęczony po południu. Plan był ułożony pod moje badania, nie pod szablon."
+    },
+    {
+      "name": "Katarzyna",
+      "topic": "Przewód pokarmowy · 6 miesięcy",
+      "quote": "Po latach wzdęć i odstawiania wszystkiego po kolei ktoś w końcu spojrzał na całość. Dziś jem więcej produktów niż przed współpracą."
+    },
+    {
+      "name": "Tomasz",
+      "topic": "Sposób odżywiania · 3 miesiące",
+      "quote": "Pracuję po dwanaście godzin i myślałem, że zdrowe jedzenie nie jest dla mnie. Wystarczyło kilka dobrze dobranych zmian."
+    }
+  ],
+  "google": {
+    "rating": "4,9",
+    "count": 44,
+    "url": "https://share.google/Ds2vXVNMaZIHF5bos"
+  },
+  "patientCases": [
+    {
+      "name": "Lucyna",
+      "problem": "Lucyna zmagała się z anemią i pogarszającym się samopoczuciem, mimo aktywnego stylu życia. Przyjmowanie żelaza powodowało wzdęcia, a dotychczasowe działania nie rozwiązywały problemu. W tle były mięśniaki macicy i planowana operacja jej usunięcia.",
+      "goal": "Priorytetem było przygotowanie żywieniowe do operacji, uzupełnianie niedoborów i wsparcie rekonwalescencji. Dopasowaliśmy jedzenie oraz suplementację do wyników i tolerancji przewodu pokarmowego. Pracę nad sylwetką podporządkowaliśmy aktualnym potrzebom zdrowotnym.",
+      "change": "Uporządkowaliśmy odżywianie i przygotowanie do zabiegu, uwzględniając żywieniowe elementy protokołu ERAS. Po operacji dostosowaliśmy plan do regeneracji i stopniowego powrotu do codzienności. Gdy stan zdrowia się poprawił, mogliśmy skupić się na sylwetce, budowaniu mięśni i sprawności.",
+      "effect": "Dziesięć tygodni po operacji hemoglobina wynosiła **13,5 g/dl**, a ferrytyna **46,7 ng/ml**. Lucyna zgłaszała lepsze samopoczucie, kondycję oraz mocniejsze włosy i paznokcie. Leczenie operacyjne i wsparcie żywieniowe pozwoliły jej przejść do kolejnego etapu dbania o zdrowie."
+    },
+    {
+      "name": "Monika",
+      "problem": "Pani Monika od około dziesięciu lat zmagała się z bólami brzucha, wzdęciami i obawą przed jedzeniem. Jadła głównie wegetariańsko, miała niską ferrytynę, wypadające włosy i słabe paznokcie. Chciała schudnąć, ale większe porcje budziły lęk przed przybieraniem na wadze.",
+      "goal": "Chcieliśmy przywrócić komfort po posiłkach, poprawić odżywienie i przeprowadzić redukcję dopasowaną do jej życia. Uwzględniliśmy pracę, aktywność oraz ograniczenia związane z łuszczycowym zapaleniem stawów. Ważnym celem było odzyskanie swobody jedzenia, również podczas wyjazdów i spotkań ze znajomymi.",
+      "change": "Wprowadziliśmy pełniejsze, sycące posiłki i stopniowo przeszliśmy od jadłospisu do samodzielnych wyborów. Zadbaliśmy o białko i uzupełnianie żelaza, istotnie podnosząc ferrytynę przy zachowaniu diety głównie wegetariańskiej. Monika nauczyła się oceniać postępy również przez siłę, sprawność i samopoczucie, bez uzależniania satysfakcji od liczby na wadze.",
+      "effect": "Monika zgłosiła **9 cm mniej w obwodzie brzucha**, ustąpienie dolegliwości jelitowych, więcej energii oraz poprawę kondycji włosów i paznokci. Jak napisała: **„Po latach znowu cieszę się jedzeniem i się go nie boję!”**"
+    },
+    {
+      "name": "Paweł",
+      "problem": "Pan Paweł chciał poprawić zdrowie i sylwetkę, ale obawiał się większej ilości jedzenia i produktów uznawanych za „niezdrowe”. Zmagał się z zaburzeniami lękowymi i depresyjnymi, zmęczeniem oraz dolegliwościami trawiennymi. Kolejne konsultacje, diagnostyka spadków glukozy i zaburzeń gospodarki wapniowej oraz operacja pęcherzyka żółciowego dodatkowo utrudniały codzienne funkcjonowanie.",
+      "goal": "Celem było stworzenie sposobu odżywiania, który wspiera zdrowie i daje się utrzymać również w trudniejszych okresach. Pracowaliśmy nad poprawą wyników, energii i relacji z jedzeniem, uwzględniając leczenie oraz aktualne możliwości. Zależało nam, żeby dbanie o siebie przestało oznaczać nieustanną kontrolę i presję.",
+      "change": "Stopniowo zwiększyliśmy podaż energii i różnorodność posiłków, oswajając obawy związane z jedzeniem. W epizodach depresyjnych upraszczaliśmy plan i korzystaliśmy z gotowych produktów, stawiając zdrowie psychiczne na pierwszym miejscu. Gdy wróciły siły i przyjemność z ruchu, dopasowaliśmy odżywianie do coraz większej aktywności, aż po bieganie dystansu półmaratonu.",
+      "effect": "Paweł obserwował poprawę lipidogramu, snu, komfortu trawiennego i wydolności, a wypracowane nawyki pozwalały mu funkcjonować bez ciągłego liczenia kalorii. Podsumował to słowami: **„Mam poczucie, że wszystko jest wreszcie na swoim miejscu i odzyskałem swoje życie.”**"
+    }
+  ],
+  "homeStats": [
+    {
+      "value": 0,
+      "unit": "",
+      "label": "gotowych jadłospisów z szablonu kopiuj‑wklej"
+    },
+    {
+      "value": 24,
+      "unit": "h",
+      "label": "na odpowiedź w dni robocze"
+    },
+    {
+      "value": 100,
+      "unit": "%",
+      "label": "pacjentów prowadzę osobiście"
+    }
+  ],
+  "aboutStats": [
+    {
+      "value": "7",
+      "unit": "+",
+      "label": "lat pracy z pacjentami"
+    },
+    {
+      "value": "5000",
+      "unit": "+",
+      "label": "przeprowadzonych konsultacji 1:1"
+    },
+    {
+      "value": "55",
+      "unit": " tys.+",
+      "label": "obserwujących na Facebooku, Instagramie, TikToku i YouTube"
+    }
+  ],
+  "photos": {
+    "studio": {
+      "path": "photos/portret-studio.jpg",
+      "x": 0.5,
+      "y": 0.25
+    },
+    "mysliciel": {
+      "path": "photos/portret-mysliciel.webp",
+      "x": 0.5,
+      "y": 0.2
+    },
+    "gala": {
+      "path": "photos/gala-red-carpet.jpg",
+      "x": 0.5,
+      "y": 0.18
+    },
+    "stage": {
+      "path": "photos/stage-konferencja.jpg",
+      "x": 0.5,
+      "y": 0.85
+    },
+    "podcast": {
+      "path": "photos/podcast-cityfit.jpg",
+      "x": 0.5,
+      "y": 0.4
+    }
+  },
+  "mediaPhotos": [
+    {
+      "caption": "Konferencje",
+      "alt": "Sebastian Dzuła na scenie podczas wykładu na konferencji",
+      "image": {
+        "path": "photos/stage-konferencja.jpg",
+        "x": 0.5,
+        "y": 0.85
+      }
+    },
+    {
+      "caption": "Podcasty",
+      "alt": "Sebastian Dzuła w studiu podcastu CityFit",
+      "image": {
+        "path": "photos/podcast-cityfit.jpg",
+        "x": 0.5,
+        "y": 0.4
+      }
+    },
+    {
+      "caption": "Wystąpienia",
+      "alt": "Sebastian Dzuła mówi do mikrofonu na scenie",
+      "image": {
+        "path": "photos/panel-dyskusyjny.jpg",
+        "x": 0.5,
+        "y": 0
+      }
+    },
+    {
+      "caption": "Programy i wywiady",
+      "alt": "Sebastian Dzuła w studiu nagraniowym",
+      "image": {
+        "path": "photos/studio-zero.jpg",
+        "x": 0.5,
+        "y": 0
+      }
+    }
+  ]
+}

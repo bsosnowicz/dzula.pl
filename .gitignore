@@ -22,3 +22,9 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# CMS: generated before dev/build from Sanity (scripts/fetch-content.mjs)
+src/data/cms.json
+.env
+.sanity
+studio/dist
