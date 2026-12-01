@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef } from "react";
 import Lenis from "lenis";
 import "lenis/dist/lenis.css";
+import { setLenis } from "./smoothScroll";
 // Strona: Main133.jsx (strona główna, nawigacja, routing podstron) + src/versions/dzula4/ (podstrony i sekcje).
 import Site from "./versions/Main133";
 
@@ -16,7 +17,11 @@ export default function App() {
     const content = contentRef.current;
     if (!wrapper || !content || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
     const lenis = new Lenis({ wrapper, content, lerp: 0.1, smoothWheel: true, allowNestedScroll: true, autoRaf: true });
-    return () => lenis.destroy();
+    setLenis(lenis);
+    return () => {
+      setLenis(null);
+      lenis.destroy();
+    };
   }, []);
 
   // Reveal-on-scroll dla <section>/<footer> oraz delikatny cień na sticky headerze po przewinięciu.
@@ -82,7 +87,7 @@ export default function App() {
   }, []);
 
   return (
-    <div className="flex h-screen flex-col">
+    <div className="flex h-dvh flex-col">
       {/* Strona przewija się w tym kontenerze, nie w window. */}
       <div ref={containerRef} className="min-h-0 flex-1 overflow-auto">
         {/* contentRef: Lenis obserwuje wysokość treści (podstrony, rozwijane sekcje), żeby znać koniec przewijania. */}

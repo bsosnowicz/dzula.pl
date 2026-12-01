@@ -81,7 +81,7 @@ export function Plus({ open, className = "h-4 w-4" }) {
 export function Collapse({ id, open, children, className = "" }) {
   return (
     <div id={id} inert={!open} className={`grid transition-[grid-template-rows] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${className}`} style={{ gridTemplateRows: open ? "1fr" : "0fr" }}>
-      <div className="overflow-hidden">{children}</div>
+      <div className="relative overflow-hidden">{children}</div>
     </div>
   );
 }

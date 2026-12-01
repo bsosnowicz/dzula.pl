@@ -33,6 +33,7 @@
 // hero + tytuł „abyśmy wspólnie ustalili:” i trzy pola; pod nimi cytat z briefu wypełniany przy przewijaniu (QuoteFill).
 import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { briefContent as content } from "../data/content-brief";
+import { shiftScroll } from "../smoothScroll";
 import WordsLoader from "./dzula4/WordsLoader";
 // Sekcje przeniesione z dzula-alt (od czterech filarów do stopki) — w Wersji 1 pod „3 czy 6 miesięcy?”.
 import OutcomesWithPillars from "./dzula4/OutcomesWithPillars";
@@ -1646,7 +1647,7 @@ function Pinned() {
     const top = pinned.getBoundingClientRect().top - (scrollEl?.getBoundingClientRect().top ?? 0);
     if (scrollEl && top < 0) {
       scrollEl.dataset.silentScroll = "1";
-      scrollEl.scrollTop += top;
+      shiftScroll(scrollEl, top);
     }
   }, [done, ref]);
   // Druga połowa rozkładania szybsza (1,6×) i wygładzona — stos „dojeżdża” miękko, jak taśma wyżej.
@@ -2365,7 +2366,12 @@ export default function Main67() {
 
   useEffect(() => {
     const scrollEl = navRef.current?.closest(".overflow-auto") ?? window;
-    const getY = () => (scrollEl === window ? window.scrollY : scrollEl.scrollTop);
+    // Clamped: iOS rubber-band overscroll reports values past both ends, which read as a change of direction.
+    const getY = () => {
+      const y = scrollEl === window ? window.scrollY : scrollEl.scrollTop;
+      const max = scrollEl === window ? document.documentElement.scrollHeight - window.innerHeight : scrollEl.scrollHeight - scrollEl.clientHeight;
+      return Math.min(Math.max(y, 0), max);
+    };
     lastScrollY.current = getY();
 
     const onScroll = () => {
