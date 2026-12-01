@@ -460,7 +460,7 @@ export const briefContent = {
       variants: [
         { value: "3", label: "Współpraca 3-miesięczna" },
         { value: "6", label: "Współpraca 6-miesięczna" },
-        { value: "nie-wiem", label: "Nie wiem, która będzie odpowiednia" },
+        { value: "nie-wiem", label: "Nie wiem" },
       ],
       sourceLabel: "Skąd dowiedziałeś/aś się o mnie?",
       sources: ["Instagram", "YouTube", "Google", "Z polecenia", "Podcast / wywiad / wystąpienie", "Inne"],

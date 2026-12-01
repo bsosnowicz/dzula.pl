@@ -270,7 +270,7 @@ export function ContactForm({ look = "boxed", prefix = "kf", groupClass = "font-
   const sep = look === "lines" ? "mt-14 pt-2" : "mt-10 border-t pt-10";
   return (
     <form noValidate onSubmit={submit} className="font-urbanist">
-      <Choices id={`${prefix}-variant`} look={look} legend={F.variantLabel} legendClass={groupClass} required options={F.variants} value={values.variant} onChange={set("variant")} error={errors.variant} />
+      <Choices id={`${prefix}-variant`} look={look} legend={F.variantLabel} legendClass={groupClass} required fill options={F.variants} value={values.variant} onChange={set("variant")} error={errors.variant} />
       <fieldset className={sep} style={{ borderColor: "#e0e8f0" }}>
         <legend className={`${groupClass} float-left w-full`}>O Tobie</legend>
         <div className="clear-both grid gap-6 pt-6 sm:grid-cols-2">
@@ -389,7 +389,8 @@ function Field({ id, look, field, value = "", onChange, error, multiline = false
   );
 }
 
-function Choices({ id, look, legend, legendClass, options, value, onChange, error, required = false }) {
+// fill: pills fill the form width (one per row on phones, two per row from sm, an odd last pill spans the row).
+function Choices({ id, look, legend, legendClass, options, value, onChange, error, required = false, fill = false }) {
   const errId = useId();
   return (
     <fieldset aria-describedby={error ? errId : undefined}>
@@ -402,13 +403,14 @@ function Choices({ id, look, legend, legendClass, options, value, onChange, erro
           </span>
         )}
       </legend>
-      <div className="mt-6 flex flex-wrap gap-2">
+      <div className={`mt-6 gap-2 ${fill ? "grid sm:grid-cols-2" : "flex flex-wrap"}`}>
         {options.map((o, i) => {
           // Komentarz (2026-11-03): wybrana opcja w ciemnym granacie (INK).
           const checked = value === o.value;
           const idle = look === "soft" ? { backgroundColor: "#f5f7f9", color: INK } : { backgroundColor: "#ffffff", color: INK, boxShadow: `inset 0 0 0 1px ${error ? HERO_CTA : "#d5dde6"}` };
+          const span = fill ? `justify-center text-center${i === options.length - 1 && options.length % 2 ? " sm:col-span-2" : ""}` : "";
           return (
-            <label key={o.value} className="inline-flex min-h-12 cursor-pointer items-center rounded-full px-6 text-[16px] font-medium transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-[3px] has-[:focus-visible]:outline-[#023055]" style={checked ? { backgroundColor: INK, color: CREAM } : idle}>
+            <label key={o.value} className={`inline-flex min-h-12 cursor-pointer items-center rounded-full px-6 text-[16px] font-medium transition-colors ${span} has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-[3px] has-[:focus-visible]:outline-[#023055]`} style={checked ? { backgroundColor: INK, color: CREAM } : idle}>
               <input id={i === 0 ? id : undefined} type="radio" name={id} value={o.value} checked={checked} onChange={onChange} className="sr-only" />
               {o.label}
             </label>
