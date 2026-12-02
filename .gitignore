@@ -26,5 +26,7 @@ dist-ssr
 # CMS: generated before dev/build from Sanity (scripts/fetch-content.mjs)
 src/data/cms.json
 .env
+.dev.vars
 .sanity
 studio/dist
+.wrangler

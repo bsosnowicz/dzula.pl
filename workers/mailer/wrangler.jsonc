@@ -1,0 +1,16 @@
+{
+  // Sends the contact form to Sebastian. No public URL: the site's Pages Function
+  // (functions/api/contact.js) reaches it through the MAILER service binding.
+  "name": "dzula-mailer",
+  "main": "src/index.js",
+  "compatibility_date": "2026-10-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "send_email": [
+    {
+      "name": "EMAIL",
+      // the only recipient; on the Workers Free plan it must be a verified destination address on the account
+      "destination_address": "kontakt@dzula.pl"
+    }
+  ]
+}

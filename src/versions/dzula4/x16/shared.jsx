@@ -256,7 +256,7 @@ export function FaqRow({ item, open, onToggle, size = "l", dark = false, line = 
 // look: "boxed" (białe pola z obrysem) | "lines" (pola jako linie) | "soft" (pola w kolorze rozlania koła).
 const F = CONTACT.form;
 export function ContactForm({ look = "boxed", prefix = "kf", groupClass = "font-urbanist text-[20px] font-bold tracking-tight lg:text-[24px]", variant = "" }) {
-  const { values, errors, sent, sentRef, set, submit } = useContactForm(F, prefix, variant);
+  const { values, errors, sent, sentRef, set, submit, sending, failed } = useContactForm(F, prefix, variant);
   if (sent)
     return (
       <div ref={sentRef} tabIndex={-1} role="status" className="rounded-[32px] p-8 outline-none sm:p-10 lg:p-14" style={{ backgroundColor: ACCENT, color: CREAM }}>
@@ -270,6 +270,8 @@ export function ContactForm({ look = "boxed", prefix = "kf", groupClass = "font-
   const sep = look === "lines" ? "mt-14 pt-2" : "mt-10 border-t pt-10";
   return (
     <form noValidate onSubmit={submit} className="font-urbanist">
+      {/* honeypot: hidden from people, bots fill it in and the mailer drops the message */}
+      <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" value={values.website ?? ""} onChange={set("website")} />
       <Choices id={`${prefix}-variant`} look={look} legend={F.variantLabel} legendClass={groupClass} required fill options={F.variants} value={values.variant} onChange={set("variant")} error={errors.variant} />
       <fieldset className={sep} style={{ borderColor: "#e0e8f0" }}>
         <legend className={`${groupClass} float-left w-full`}>O Tobie</legend>
@@ -296,8 +298,7 @@ export function ContactForm({ look = "boxed", prefix = "kf", groupClass = "font-
         {F.requiredNote}
       </p>
       {/* Komentarz (2026-11-03, audyt P1): zgoda z linkami do regulaminu i polityki prywatności (dane o zdrowiu = dane
-          szczególnej kategorii w RODO). Linki otwierają się w nowej karcie, żeby nie zgubić wpisanych danych; dopisek
-          o wersji demonstracyjnej usunąć po podpięciu wysyłki. */}
+          szczególnej kategorii w RODO). Linki otwierają się w nowej karcie, żeby nie zgubić wpisanych danych. */}
       <div className="mt-8">
         <label htmlFor={`${prefix}-consent`} className="flex cursor-pointer items-start gap-3 text-[16px] leading-snug text-pretty" style={{ color: INK }}>
           <input
@@ -332,11 +333,11 @@ export function ContactForm({ look = "boxed", prefix = "kf", groupClass = "font-
         )}
       </div>
       <div className="mt-6 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
-        <button type="submit" className={`inline-flex h-14 shrink-0 items-center justify-center rounded-full px-10 text-[16px] font-semibold whitespace-nowrap transition hover:opacity-90 max-sm:w-full lg:h-[64px] lg:px-10 lg:text-[16px] ${FOCUS}`} style={{ backgroundColor: CTA_BG, color: CTA_TEXT }}>
-          {CONTACT.cta}
+        <button type="submit" disabled={sending} className={`inline-flex h-14 shrink-0 items-center justify-center rounded-full px-10 text-[16px] font-semibold whitespace-nowrap transition hover:opacity-90 disabled:cursor-wait disabled:opacity-60 max-sm:w-full lg:h-[64px] lg:px-10 lg:text-[16px] ${FOCUS}`} style={{ backgroundColor: CTA_BG, color: CTA_TEXT }}>
+          {sending ? "Wysyłanie…" : CONTACT.cta}
         </button>
-        <p className="max-w-[30rem] text-[16px] leading-snug text-pretty" style={{ color: MUTED }}>
-          {nbsp("Wersja demonstracyjna: formularz niczego jeszcze nie wysyła.")}
+        <p role="alert" className="max-w-[30rem] text-[16px] leading-snug font-medium text-pretty" style={{ color: CORAL_TEXT }}>
+          {failed && nbsp("Nie udało się wysłać zgłoszenia. Spróbuj ponownie za chwilę albo napisz na kontakt@dzula.pl.")}
         </p>
       </div>
     </form>

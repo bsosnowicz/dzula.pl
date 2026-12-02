@@ -45,11 +45,10 @@ Do ustalenia z Sebastianem po przejęciu domeny z JDM:
 
 1. **Domena i poczta.** Hosting: Cloudflare Pages. Domenę z JDM trzeba podpiąć do Cloudflare; przy przenoszeniu DNS
    zachować rekordy MX (`kontakt@dzula.pl`).
-2. **Wysyłka formularza.** Formularz tylko pokazuje komunikat „wysłano”
-   (`useContactForm` w `src/versions/dzula4/x16/hooks.js`). Trzeba ustalić, na jaki adres mają trafiać
-   zgłoszenia i czym je wysyłać (Cloudflare Pages Function z usługą e-mail albo zewnętrzny formularz;
-   nowa domena wymaga wpisu w CSP w `public/_headers`). Po podpięciu wysyłki usunąć
-   dopisek o wersji demonstracyjnej pod formularzem.
+2. **Wysyłka formularza.** Zgłoszenia trafiają na `kontakt@dzula.pl` przez Pages Function
+   `functions/api/contact.js` i Worker `workers/mailer` (Cloudflare Email Service, konfiguracja w README →
+   Formularz kontaktowy). Do dopisania w polityce prywatności: Cloudflare jako podmiot przetwarzający dane
+   z formularza.
 3. **Plakietka „4,9 · średnia ze 120 opinii w Google”** na O mnie (`src/versions/dzula4/OMnie.jsx`)
    to makieta. Trzeba ją podmienić na prawdziwe dane albo usunąć.
 4. **Opinie na stronie głównej** (Magda, Anna, Marek, Katarzyna, Tomasz). Sprawdzić, czy są

@@ -45,7 +45,7 @@ export function useFaqOpen(extra = []) {
   return [open, toggle];
 }
 
-// Formularz zgłoszeniowy (prototyp — nic nie wysyła). Wymagane: imię i nazwisko, e-mail, wariant, „Z czym się
+// Formularz zgłoszeniowy — wysyłka przez POST /api/contact (functions/api/contact.js → Worker workers/mailer). Wymagane: imię i nazwisko, e-mail, wariant, „Z czym się
 // zgłaszasz?” (założenie do potwierdzenia z klientem). ?wariant=3|6 w adresie zaznacza wariant.
 // external — wariant wybrany poza formularzem (np. w hero); zmiana zaznacza go w formularzu.
 export function useContactForm(form, prefix, external = "") {
@@ -55,6 +55,7 @@ export function useContactForm(form, prefix, external = "") {
   });
   const [errors, setErrors] = useState({});
   const [sent, setSent] = useState(false);
+  const [status, setStatus] = useState("idle"); // idle | sending | error
   const sentRef = useRef(null);
   useEffect(() => {
     if (external) setValues((s) => ({ ...s, variant: external })); // eslint-disable-line react-hooks/set-state-in-effect
@@ -64,8 +65,9 @@ export function useContactForm(form, prefix, external = "") {
     setValues((s) => ({ ...s, [key]: value }));
     setErrors((er) => (er[key] ? { ...er, [key]: undefined } : er));
   };
-  const submit = (e) => {
+  const submit = async (e) => {
     e.preventDefault();
+    if (status === "sending") return;
     const er = {};
     for (const [key, field] of Object.entries(form.fields)) if (field.required && !values[key]?.trim()) er[key] = "To pole jest wymagane.";
     if (values.email?.trim() && !/^\S+@\S+\.\S+$/.test(values.email.trim())) er.email = "Wpisz poprawny adres e-mail.";
@@ -78,8 +80,22 @@ export function useContactForm(form, prefix, external = "") {
       document.getElementById(`${prefix}-${first}`)?.focus();
       return;
     }
+    setStatus("sending");
+    try {
+      const res = await fetch(`${import.meta.env.BASE_URL}api/contact`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...values, consent: values.consent === "tak" }),
+        // a request that hangs counts as failed, so the button never stays blocked
+        signal: AbortSignal.timeout(15000),
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    } catch {
+      setStatus("error");
+      return;
+    }
     setSent(true);
     requestAnimationFrame(() => sentRef.current?.focus());
   };
-  return { values, errors, sent, sentRef, set, submit };
+  return { values, errors, sent, sentRef, set, submit, sending: status === "sending", failed: status === "error" };
 }

@@ -129,6 +129,30 @@ Nowa domena zewnętrzna (fonty, skrypt, formularz) wymaga dopisania do `Content-
 Ustawienia projektu w Cloudflare: build `npm run build`, katalog `dist`, branch produkcyjny `main`.
 Wersję Node bierze z `.nvmrc`.
 
+### Formularz kontaktowy
+
+Formularz wysyła `POST /api/contact` → Pages Function `functions/api/contact.js` → Worker `workers/mailer`
+(service binding `MAILER`) → Cloudflare Email Service → e-mail do `kontakt@dzula.pl` (nadawca
+`formularz@dzula.pl`), z „Odpowiedz do” ustawionym na osobę z formularza. Pages Functions nie mają bindingu
+e-mail, stąd osobny Worker. Ten sam układ co w residencia-oasis.
+
+- Treść i temat maila: `workers/mailer/src/index.js` (tablica `text`, pole `subject`). Odbiorca: `TO` w tym
+  pliku i `destination_address` w `workers/mailer/wrangler.jsonc`.
+- Wdrożenie Workera po zmianach (Worker nie wdraża się z gita razem ze stroną):
+
+      npx wrangler@4.154.0 deploy --config workers/mailer/wrangler.jsonc
+
+- Test lokalny (maile zapisują się do plików w `workers/mailer/.wrangler/`, nic nie wychodzi):
+
+      npm run build
+      (cd workers/mailer && npx wrangler@4.154.0 dev --port 8787)
+      npx wrangler@4.154.0 pages dev dist --service MAILER=dzula-mailer --port 8788
+
+- W Cloudflare (raz): domena `dzula.pl` w Email Service → Email Sending (rekordy na subdomenie `cf-bounce`
+  i `_dmarc`, rekordy MX poczty w JDM zostają bez zmian), `kontakt@dzula.pl` zweryfikowany jako adres
+  docelowy (wymagane na planie Workers Free), binding usługi `MAILER` → `dzula-mailer` w ustawieniach
+  projektu Pages (Production i Preview).
+
 ## Jak wprowadzić poprawkę
 
 Nie pushuj bezpośrednio do `main`, bo każdy push to od razu wdrożenie na produkcję.
@@ -150,5 +174,5 @@ podgląd linku w Facebook Sharing Debugger.
 
 ## Przed publikacją
 
-Formularz jeszcze nic nie wysyła, a część treści to przykłady do podmiany. Pełna lista jest w
+Część treści to przykłady do podmiany. Pełna lista jest w
 [`HANDOFF.md`](HANDOFF.md), sekcja 3.
