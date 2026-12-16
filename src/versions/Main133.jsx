@@ -45,6 +45,8 @@ import * as Family from "./dzula4/szyna";
 import { FaqPage as FaqKarta } from "./dzula4/FaqKarta";
 // Komentarz (2026-11-02): O mnie ze szkicu scratch/o-mnie/r05 (dzula4/OMnie.jsx); poprzednia wersja w dzula4/OMnieNakladka.jsx.
 import { OMniePage as OMnie } from "./dzula4/OMnie";
+// Hero ze zdjęciem przy biurku (2026-12-16, z prototypu: wariant F „Hero 2 - nowe zdjęcie”).
+import { FullBleed } from "./dzula4/HeroFullBleed";
 import { LegalPage } from "./dzula4/LegalPage";
 import { POLITYKA, REGULAMIN } from "../data/legal";
 
@@ -100,7 +102,7 @@ const TRUST_CHIPS = [
 ];
 
 // Bez „Nie zmieniamy dziesięciu rzeczy naraz…” (feedback 2026-10-14: za długie, 3 linijki w dymku); content-brief bez zmian.
-const RULES = content.qualification.rules.filter((rule) => !rule.startsWith("Nie zmieniamy dziesięciu"));
+export const RULES = content.qualification.rules.filter((rule) => !rule.startsWith("Nie zmieniamy dziesięciu"));
 // Dymek z zasadami i chip mediów — ten sam próg co w Main (.hero-wide-only z index.css: ≥1800×1050).
 // Przy wysokości poniżej 1113 px pudełko zdjęcia jest niższe i węższe (100dvh − nawigacja − 1.5rem < 1000), więc
 // dymek jest wtedy węższy i bliżej Sebastiana, żeby nie wchodził na h1 (klasy [@media(max-height:1112px)] niżej);
@@ -2102,7 +2104,10 @@ const GRADIENT_BG = [
 
 
 // Granatowy dymek z zasadami (desktop i szerokie okna w układzie tabletu): ref, klasy pozycji i styl z miejsca użycia.
-function RuleBubble({ ref, className, style, ruleIndex, setRuleIndex, setBubblePaused }) {
+// true: hero ze zdjęciem przy biurku (dzula4/HeroFullBleed.jsx); false: poprzednie hero (wycięta postać na kole) poniżej.
+const HERO_PHOTO = true;
+
+export function RuleBubble({ ref, className, style, ruleIndex, setRuleIndex, setBubblePaused, tailTop = false }) {
   return (
       <div
         ref={ref}
@@ -2117,7 +2122,7 @@ function RuleBubble({ ref, className, style, ruleIndex, setRuleIndex, setBubbleP
             Skalowany od prawego dolnego rogu (1.15 × 0.9 = 1.035) — ten róg (i miejsce cypelka) zostaje w miejscu. */}
         <div
           className="relative rounded-2xl px-6 py-6"
-          style={{ backgroundColor: "#ffffff", boxShadow: "inset 0 0 0 1px #d5dde6, 0 14px 34px -18px rgba(2,24,48,0.28)", transform: "scale(1.035)", transformOrigin: "100% 100%" }}
+          style={{ backgroundColor: "#ffffff", boxShadow: "inset 0 0 0 1px #d5dde6, 0 14px 34px -18px rgba(2,24,48,0.28)", transform: "scale(1.035)", transformOrigin: tailTop ? "0% 0%" : "100% 100%" }}
         >
           <div className="mb-4 flex items-center justify-between">
             <span className="font-urbanist text-[16px] font-medium" style={{ color: MUTED }}>{content.hero.name}</span>
@@ -2145,7 +2150,14 @@ function RuleBubble({ ref, className, style, ruleIndex, setRuleIndex, setBubbleP
           </p>
           {/* Cypelek: osobny zaokrąglony trójkąt pod prawym dolnym rogiem, z małym odstępem od dymka,
               odchylony w prawo — w stronę Sebastiana */}
-          <svg aria-hidden="true" width="23" height="20.7" viewBox="0 0 20 18" className="absolute right-0 -bottom-[23px] -rotate-[14deg]">
+          {/* tailTop (hero ze zdjęciem): cypelek doklejony do górnej krawędzi, w lewo-w górę — bez szwu, obrys tylko po bokach. */}
+          {tailTop && (
+            <svg aria-hidden="true" width="26" height="15" viewBox="0 0 26 15" className="absolute -top-[14px] left-10">
+              <path d="M0 15 C6 15 9 12 12 2 C12.6 0 13.4 0 14 2 C15 6 15 15 26 15 Z" fill="#ffffff" />
+              <path d="M0 14.5 C6 14.5 9 11.5 12 2 C12.6 0 13.4 0 14 2 C15 6 15 14.5 26 14.5" fill="none" stroke="#d5dde6" strokeWidth="1" />
+            </svg>
+          )}
+          <svg aria-hidden="true" width="23" height="20.7" viewBox="0 0 20 18" className={tailTop ? "hidden" : "absolute right-0 -bottom-[23px] -rotate-[14deg]"}>
             <path d="M4.5 3 L15.5 3 L10 12.5 Z" fill="#d5dde6" stroke="#d5dde6" strokeWidth="4" strokeLinejoin="round" />
             <path d="M5.4 3.6 L14.6 3.6 L10 11.4 Z" fill="#ffffff" stroke="#ffffff" strokeWidth="2.4" strokeLinejoin="round" />
           </svg>
@@ -2718,6 +2730,9 @@ export default function Main67() {
         {/* Kotwica dla "Poznaj moje podejście" / "Przewiń": na desktopie ląduje dokładnie w momencie,
             gdy koło zalało ekran i pojawił się arkusz (TEXT_IN_END); na mobile — tuż pod hero, na sekcji z arkuszem. */}
         {!reducedMotion && HERO_PIN && <div id="wyroznia" aria-hidden="true" className="pointer-events-none absolute top-full h-px w-px lg:top-[115dvh]" />}
+        {HERO_PHOTO ? (
+          <FullBleed LinkAs={Link} />
+        ) : (
         <section className={`relative overflow-hidden [@media(min-width:1645px)]:[--hx-r:3vw] [@media(min-width:2048px)]:[--hf:min(100vw,2600px)] [@media(min-width:2048px)]:[--hx-l:calc((100vw-var(--hf))/2+var(--hf)*0.07)] [@media(min-width:2048px)]:[--hx-r:var(--hx-l)] hd:min-h-[100dvh] [@media(min-width:2048px)_and_(min-aspect-ratio:5/4)]:min-h-0 ph:flex ph:flex-col tab:grid tab:min-h-[100svh] tab:[--hw:min(100vw,calc(114svh-125px),max(1040px,80svh),var(--hwfit,9999px))] tab:[--hc:var(--hcfit,min(50vw+var(--hw)*0.44,100vw-var(--hw)*0.22))] [@media(min-width:600px)_and_(max-width:767px)]:min-h-[max(100svh,calc(var(--htb,0px)+16px+var(--hw)*0.822))] tab:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] tab:grid-rows-[auto_1fr] tab:items-center hd:flex hd:flex-col ${HERO_PIN ? "hd:sticky hd:top-0" : ""}`} style={{ backgroundColor: "#ffffff", ...(heroH && isDesktop ? { minHeight: heroH } : null) }}>
           {/* Kopia: miękkie przejście do sekcji z arkuszem — dolna część hero (kropki, koło i zdjęcie) przechodzi
               w jasny błękit sekcji. Nad zdjęciem (z-[19]), pod tekstem i chipami (z-20), więc te zostają ostre. */}
@@ -2892,6 +2907,7 @@ export default function Main67() {
             </div>
           )}
         </section>
+        )}
       </div>
 
       {/* Pierwsza sekcja pod hero (2026-10-13): arkusz „Wspólnie przeanalizujemy…” przeniesiony z kopii 2 (Main49) w miejsce
